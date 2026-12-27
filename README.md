@@ -177,6 +177,6 @@ cd backend && pytest
 ---
 
 <p align="center">
-  Built by me, <a href="https://github.com/Kavin-JS">Kavin J S</a>.<br>
+  Surveyed, fenced and coded by <a href="https://github.com/Kavin-JS">Kavin J S</a>. No land was harmed.<br>
   <a href="https://kavinjs.me">Portfolio</a> · <a href="https://www.linkedin.com/in/kavinjs/">LinkedIn</a> · <a href="https://leetcode.com/u/kavinjs/">LeetCode</a> · <a href="mailto:kavinjs.dev@gmail.com">Email</a>
 </p>
