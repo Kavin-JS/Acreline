@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+# Secrets and local data
+.env
+*.db
+storage_local/
+test_storage/
+# Frontend
+node_modules/
+dist/
+# Misc
+*.log
+.DS_Store
+# Editor
+.idea/

@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: acreline-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    preDeployCommand: alembic upgrade head
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: TRUSTED_PROXY_HOPS
+        value: "1"   # Render's load balancer. If Cloudflare is also in front, set 2. Check the Security page shows YOUR address.
+      - key: MFA_ENCRYPTION_KEY
+        sync: false   # set once and NEVER change: it encrypts admin MFA secrets
+      - key: FRONTEND_URL
+        sync: false
+      - key: EMAIL_PROVIDER_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: ADMIN_NOTIFICATION_EMAIL
+        sync: false
+      - key: STORAGE_URL
+        sync: false
+      - key: STORAGE_SERVICE_KEY
+        sync: false
+      - key: STORAGE_BUCKET
+        value: property-documents
