@@ -69,7 +69,7 @@ export function Details({ a, stack = false }: { a: any; admin?: boolean; stack?:
         <Row k="Location" v={[p.village, p.taluk, p.district, p.state, p.pincode].filter(Boolean).join(", ")} />
         <Row k="Landmark" v={p.landmark} /><Row k="Survey / subdivision" v={[p.survey_number, p.subdivision_number].filter(Boolean).join(" / ") || null} />
         <Row k="Area" v={`${p.land_area} ${UNIT_LABEL[p.area_unit]} (${Math.round(p.area_sqft).toLocaleString("en-IN")} sq ft)`} />
-        <Row k="Land type" v={p.land_type.toLowerCase()} /><Row k="Ownership" v={`${p.ownership_type.toLowerCase()}, ${p.owner_count} owner(s)`} />
+        <Row k="Land type" v={p.land_type.toLowerCase()} /><Row k="Ownership" v={`${p.ownership_type.toLowerCase()}, ${p.owner_count} ${p.owner_count === 1 ? "owner" : "owners"}`} />
         {p.owners?.length > 0 && <Row k="Owner names" v={p.owners.map((o: any) => o.name).join(", ")} />}
         <Row k="Road access" v={yn(p.road_access)} /><Row k="Water" v={yn(p.water_availability)} /><Row k="Electricity" v={yn(p.electricity_availability)} />
         <Row k="Estimated market value" v={inr(p.estimated_market_value)} /><Row k="Existing mortgage" v={yn(p.has_existing_mortgage)} /><Row k="Legal dispute" v={yn(p.has_legal_dispute)} />

@@ -4,29 +4,20 @@
 @layer base {
   html { -webkit-text-size-adjust: 100%; }
   body { @apply bg-paper text-slate font-sans antialiased; overflow-x: hidden; }
-  h1, h2, h3 { @apply font-serif text-ink; letter-spacing: -0.01em; }
+  h1, h2, h3 { @apply font-serif text-ink; font-stretch: 88%; letter-spacing: -0.015em; }
   .font-serif, h1, h2, h3 { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
   :focus-visible { outline: 2px solid #F2A93B; outline-offset: 2px; }
 }
 @layer components {
   .btn { @apply inline-flex min-h-[44px] items-center justify-center rounded px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-[38px]; }
-  .btn-primary { @apply btn text-white; background-color: #0A1F33; background-image: linear-gradient(180deg, #17466f 0%, #0A1F33 100%); }
-  .btn-primary:hover:not(:disabled) { filter: brightness(1.15); }
-  .btn-gold { @apply btn text-ink; background-color: #F2A93B; background-image: linear-gradient(180deg, #F9C26A 0%, #F2A93B 100%); }
-  .btn-gold:hover:not(:disabled) { filter: brightness(1.05); }
-  /* Brand surface: deep navy into teal, with a warm saffron glow in one corner and a cool one in the other. */
-  .bg-brand { background-color: #0A1F33; background-image: radial-gradient(60% 90% at 90% -10%, rgba(242,169,59,.22), transparent 62%), radial-gradient(55% 80% at -5% 105%, rgba(63,148,168,.30), transparent 60%), linear-gradient(135deg, #0A1F33 0%, #0B3556 52%, #0E5566 100%); }
+  .btn-primary { @apply btn text-white; background-color: #0A1F33; }
+  .btn-primary:hover:not(:disabled) { background-color: #17466F; }
+  .btn-gold { @apply btn text-ink; background-color: #F2A93B; }
+  .btn-gold:hover:not(:disabled) { background-color: #F9C26A; }
+  .bg-brand { background-color: #0A1F33; }
   .btn-ghost { @apply btn border border-ink/30 bg-white text-ink hover:bg-ink-100; }
   .input { @apply min-h-[44px] w-full rounded border border-slate/25 bg-white px-3 py-2 text-base focus:border-ink sm:min-h-[38px] sm:text-sm; }
   .label { @apply mb-1 block text-sm font-medium; }
   .panel { @apply rounded-md border border-slate/15 bg-white p-4 sm:p-5; }
 }
 
-@layer components {
-  .reveal { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity .75s cubic-bezier(.2,.7,.2,1), transform .75s cubic-bezier(.2,.7,.2,1); will-change: opacity, transform; }
-  .reveal-tilt { transform: perspective(1100px) rotateX(16deg) translate3d(0, 36px, 0); transform-origin: 50% 100%; }
-  .reveal.is-in { opacity: 1; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .reveal, .reveal-tilt { opacity: 1 !important; transform: none !important; transition: none !important; }
-}

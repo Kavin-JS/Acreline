@@ -1,6 +1,7 @@
 const BASE = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000/api/v1";
 export const APP_NAME = import.meta.env.VITE_APP_NAME ?? "Acreline";
-export const CONTACT_EMAIL = import.meta.env.VITE_CONTACT_EMAIL ?? "owner@yourdomain.com";
+const email: string = import.meta.env.VITE_CONTACT_EMAIL ?? "";
+export const CONTACT_EMAIL = email.endsWith("@yourdomain.com") ? "" : email; // never show the .env.example placeholder
 
 let csrf = "";
 export const setCsrf = (t: string) => { csrf = t; };

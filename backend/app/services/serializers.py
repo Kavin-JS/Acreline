@@ -60,7 +60,8 @@ def summary_out(a: Application, with_user: bool = False):
     d = {"id": str(a.id), "application_number": a.application_number, "application_type": a.application_type,
          "status": a.status, "submitted_at": iso(a.submitted_at), "updated_at": iso(a.updated_at),
          "state": a.property.state, "district": a.property.district, "village": a.property.village,
-         "land_area": f(a.property.land_area), "area_unit": a.property.area_unit, "amount": amount}
+         "land_area": f(a.property.land_area), "area_unit": a.property.area_unit, "amount": amount,
+         "has_existing_mortgage": a.property.has_existing_mortgage, "has_legal_dispute": a.property.has_legal_dispute}
     if with_user:
         d["user"] = {"id": str(a.user.id), "full_name": a.user.full_name, "phone": a.user.phone,
                      "email": a.user.email}

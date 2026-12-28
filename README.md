@@ -59,7 +59,7 @@ The people and plots shown here are made up.
 
 | Customer: my applications | Customer: land form |
 |---|---|
-| ![Customer dashboard listing two applications](docs/screenshots/dashboard.png) | ![First step of the land form](docs/screenshots/apply.png) |
+| ![Customer dashboard with one application that needs more information](docs/screenshots/dashboard.png) | ![First step of the land form](docs/screenshots/apply.png) |
 | **Owner: overview** | **Owner: one application** |
 | ![Owner overview with the review queue and pipeline](docs/screenshots/admin.png) | ![Application page with land details and the decision panel](docs/screenshots/review.png) |
 
@@ -77,11 +77,13 @@ The people and plots shown here are made up.
 - Register, verify the email address, log in and reset a password.
 - Fill a 5-step form: location, land, ownership, price or loan amount, then photos and consent. Drafts are saved on the device.
 - Upload photos and documents (JPG, PNG, WebP or PDF, 10 MB each).
-- Follow the status of each application, or withdraw it until talks begin.
+- Follow the status of each application, see the owner's latest message at the top, or withdraw until talks begin.
 
 **For the owner**
 
 - See what is waiting, search and filter it, and export it to CSV.
+- See legal disputes and existing mortgages flagged in the list, and the asking price per acre.
+- Call, WhatsApp or email the customer from the application, then log what was said.
 - Open an application, then move it forward, ask for more information, or decline it with a reason.
 - Keep private notes, a contact log and follow-up reminders.
 - Refer a customer to an outside buyer or lender, only if that customer agreed to it.

@@ -34,6 +34,13 @@ def make_client():
     return TestClient(app, base_url="http://testserver")
 
 
+def client_from(ip):
+    """A client with its own network address. (The pinned Starlette's TestClient has no `client` option.)"""
+    async def from_ip(scope, receive, send):
+        await app({**scope, "client": (ip, 5000)}, receive, send)
+    return TestClient(from_ip)
+
+
 def register_and_login(c, email):
     r = c.post("/api/v1/auth/register", json={"full_name": "Test User", "email": email, "phone": "9876543210",
                                               "password": PW, "consent": True})
@@ -225,7 +232,7 @@ def test_admin_crud_endpoints_all_work():
     from datetime import datetime, timedelta, timezone
     adm, h = _admin("crud-owner@example.com", "owner-password-crud1")
     u = make_client(); hu = register_and_login(u, "crud@example.com")
-    app_id = u.post("/api/v1/applications", json=LOAN, headers=hu).json()["id"]
+    app_id = u.post("/api/v1/applications", json={**LOAN, "property": {**PROPERTY, "has_legal_dispute": True}}, headers=hu).json()["id"]
     base = f"/api/v1/admin/applications/{app_id}"
 
     r = adm.post(f"{base}/contacts", headers=h, json={"contact_method": "PHONE", "summary": "Spoke to the applicant"})
@@ -254,7 +261,9 @@ def test_admin_crud_endpoints_all_work():
     assert adm.get(f"/api/v1/admin/documents/{doc}/download").status_code == 200
 
     assert "Application" in adm.get("/api/v1/admin/applications-export.csv").text.splitlines()[0]
-    assert adm.get("/api/v1/admin/applications?q=crud@example").json()["total"] == 1
+    found = adm.get("/api/v1/admin/applications?q=crud@example").json()
+    assert found["total"] == 1
+    assert (found["items"][0]["has_legal_dispute"], found["items"][0]["has_existing_mortgage"]) == (True, False)  # shown as warnings in the list
     assert adm.get("/api/v1/admin/dashboard").json()["total"] >= 1
 
     users = adm.get("/api/v1/admin/users?q=crud@example").json()
@@ -329,7 +338,7 @@ def test_lockout_is_per_network_and_a_global_ceiling_stops_distributed_attacks()
     secret = _make_admin("owner7@example.com", "owner-password-777")
     good = {"email": "owner7@example.com", "password": "owner-password-777"}
     login = "/api/v1/auth/admin/login"
-    attacker = TestClient(app, client=("198.51.100.7", 4000)); owner = TestClient(app, client=("203.0.113.5", 4001))
+    attacker = client_from("198.51.100.7"); owner = client_from("203.0.113.5")
     for _ in range(5):
         assert attacker.post(login, json={**good, "mfa_code": "000000"}).status_code == 401
     assert attacker.post(login, json={**good, "mfa_code": pyotp.TOTP(secret).now()}).status_code == 429   # the attacker's network is locked
@@ -339,8 +348,8 @@ def test_lockout_is_per_network_and_a_global_ceiling_stops_distributed_attacks()
     try:
         s2 = _make_admin("owner8@example.com", "owner-password-888"); g2 = {"email": "owner8@example.com", "password": "owner-password-888"}
         for i in range(8):
-            TestClient(app, client=(f"192.0.2.{i + 10}", 5000)).post(login, json={**g2, "mfa_code": "000000"})  # one failure from each of 8 networks
-        r = TestClient(app, client=("192.0.2.200", 1)).post(login, json={**g2, "mfa_code": pyotp.TOTP(s2).now()})
+            client_from(f"192.0.2.{i + 10}").post(login, json={**g2, "mfa_code": "000000"})  # one failure from each of 8 networks
+        r = client_from("192.0.2.200").post(login, json={**g2, "mfa_code": pyotp.TOTP(s2).now()})
         assert r.status_code == 429  # a distributed attack locks the account for everyone
     finally:
         cfg.login_global_ceiling = old

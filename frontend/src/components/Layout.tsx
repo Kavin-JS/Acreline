@@ -32,6 +32,7 @@ export function Layout() {
     document.title = p === "/" ? `${APP_NAME}: ${t.toLowerCase()}` : `${t} | ${APP_NAME}`;
   }, [loc.pathname]);
   const dash = user?.role === "ADMIN" ? "/admin" : "/dashboard";
+  const staff = loc.pathname.startsWith("/admin");  // the owner works here: no marketing strip or footer
   const out = async () => { await logout(); nav("/"); };
   if (loc.pathname === "/admin/login") {  // staff page: no public navigation, no marketing footer
     return (
@@ -44,10 +45,10 @@ export function Layout() {
   return (
     <div className="flex min-h-screen flex-col">
       <a href="#main" className="sr-only z-50 rounded bg-ink px-4 py-2 text-paper focus:not-sr-only focus:fixed focus:left-3 focus:top-3">Skip to content</a>
-      <div className="hidden bg-ink text-xs text-paper/90 md:block"><div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-1.5">
+      {!staff && <div className="hidden bg-ink text-xs text-paper/90 md:block"><div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-1.5">
         <span>{COMPANY_NAME ? `${COMPANY_NAME}${COMPANY_REG ? ` · Reg. no. ${COMPANY_REG}` : ""}` : "Land acquisition and land-backed financing in India"}</span>
-        <a href={`mailto:${CONTACT_EMAIL}`} className="hover:underline">{CONTACT_EMAIL}</a>
-      </div></div>
+        {CONTACT_EMAIL && <a href={`mailto:${CONTACT_EMAIL}`} className="hover:underline">{CONTACT_EMAIL}</a>}
+      </div></div>}
       <header className={`sticky top-0 z-30 border-b bg-white/95 backdrop-blur transition-shadow duration-300 ${scrolled ? "border-slate/15 shadow-md shadow-black/5" : "border-slate/15"}`}>
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2.5">
           <Link to="/" className="flex items-center gap-2 font-serif text-xl font-semibold text-ink"><Brand /></Link>
@@ -71,15 +72,15 @@ export function Layout() {
         )}
       </header>
       <main id="main" tabIndex={-1} className="flex-1 outline-none"><Suspense fallback={<Spinner />}><Outlet /></Suspense></main>
-      <footer className="border-t border-slate/15 bg-white">
+      {!staff && <footer className="border-t border-slate/15 bg-white">
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 py-10 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div className="col-span-2 lg:col-span-1"><Link to="/" className="flex items-center gap-2 font-serif text-lg font-semibold text-ink"><Brand /></Link><p className="mt-3 max-w-xs text-sm text-slate-500">We buy land and arrange loans against land. Every inquiry is reviewed by a person.</p>{(COMPANY_NAME || COMPANY_ADDRESS) && <p className="mt-3 max-w-xs text-xs text-slate-500">{COMPANY_NAME}{COMPANY_REG ? ` · Reg. no. ${COMPANY_REG}` : ""}{COMPANY_ADDRESS && <><br />{COMPANY_ADDRESS}</>}</p>}</div>
           <FooterCol title="Services" links={[["/sell-land", "Sell land"], ["/loan-against-land", "Loan against land"], ["/how-it-works", "How it works"]]} />
           <FooterCol title="Company" links={[["/about", "About us"], ["/contact", "Contact"], ["/login", "Log in"]]} />
           <FooterCol title="Legal" links={[["/privacy-policy", "Privacy policy"], ["/terms", "Terms"]]} />
         </div>
-        <div className="border-t border-slate/10"><div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 text-xs text-slate-500 sm:flex-row sm:justify-between"><p>An inquiry is not an offer to buy, a loan approval or a commitment to lend.</p><p>{CONTACT_EMAIL}</p></div></div>
-      </footer>
+        <div className="border-t border-slate/10"><div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 text-xs text-slate-500 sm:flex-row sm:justify-between"><p>An inquiry is not an offer to buy, a loan approval or a commitment to lend.</p>{CONTACT_EMAIL && <p>{CONTACT_EMAIL}</p>}</div></div>
+      </footer>}
     </div>
   );
 }

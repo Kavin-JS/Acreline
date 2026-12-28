@@ -7,10 +7,10 @@ import { Alert, Field, StatusBadge } from "../components/ui";
 import { Icon, IconTile } from "../components/icons";
 import { Faq } from "../components/Faq";
 import { Contours, DeedScene, FieldsScene, LostStone, RoadScene, SealMark } from "../components/art";
-import { Journey, Reveal } from "../components/motion";
+import { Journey } from "../components/motion";
 import { Photo } from "../components/Photo";
 
-const TONE = { sand: "bg-[#FBEFD5]", ink: "bg-brand text-paper", field: "bg-field" } as const;
+const TONE = { gold: "bg-gold text-ink", ink: "bg-brand text-paper", field: "bg-field" } as const;
 
 function Hero({ tone, title, lead, actions, art }: { tone: keyof typeof TONE; title: string; lead: string; actions?: ReactNode; art?: ReactNode }) {
   const dark = tone === "ink";
@@ -19,11 +19,11 @@ function Hero({ tone, title, lead, actions, art }: { tone: keyof typeof TONE; ti
       <Contours stroke={dark ? "#F6F8FB" : "#0A1F33"} opacity={dark ? 0.07 : 0.09} />
       <div className={`relative mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 sm:py-14 ${art ? "lg:grid-cols-[1fr_1fr] lg:gap-14" : ""}`}>
         <div>
-          <Reveal><h1 className={`max-w-xl text-balance text-[2rem] font-semibold leading-[1.12] sm:text-5xl ${dark ? "!text-paper" : ""}`}>{title}</h1></Reveal>
-          <Reveal delay={100}><p className={`mt-5 max-w-lg text-base sm:text-lg ${dark ? "text-paper/85" : ""}`}>{lead}</p></Reveal>
-          {actions && <Reveal delay={200}><div className="mt-7 flex flex-col gap-3 sm:flex-row">{actions}</div></Reveal>}
+          <div><h1 className={`max-w-xl text-balance text-[2.4rem] font-bold leading-none sm:text-6xl ${dark ? "!text-paper" : ""}`}>{title}</h1></div>
+          <div><p className={`mt-5 max-w-lg text-base sm:text-lg ${dark ? "text-paper/85" : ""}`}>{lead}</p></div>
+          {actions && <div><div className="mt-7 flex flex-col gap-3 sm:flex-row">{actions}</div></div>}
         </div>
-        {art && <Reveal delay={150}>{art}</Reveal>}
+        {art && <div>{art}</div>}
       </div>
     </section>
   );
@@ -31,18 +31,17 @@ function Hero({ tone, title, lead, actions, art }: { tone: keyof typeof TONE; ti
 
 const Section = ({ title, intro, children, id }: { title: string; intro?: string; children: ReactNode; id?: string }) => (
   <section id={id} className="mx-auto max-w-6xl scroll-mt-20 px-4 py-10 sm:py-14">
-    <Reveal><h2 className="text-2xl font-semibold sm:text-3xl">{title}</h2>{intro && <p className="mt-2 max-w-2xl">{intro}</p>}</Reveal>
+    <div><h2 className="text-2xl font-semibold sm:text-3xl">{title}</h2>{intro && <p className="mt-2 max-w-2xl">{intro}</p>}</div>
     <div className="mt-7">{children}</div>
   </section>
 );
 
 const CtaBand = ({ type, label, text }: { type: string; label: string; text: string }) => (
   <section className="mx-auto max-w-6xl px-4 pb-14">
-    <Reveal><div className="relative flex flex-col items-start justify-between gap-5 overflow-hidden rounded-md bg-brand p-6 text-paper sm:flex-row sm:items-center sm:p-8">
-      <Contours stroke="#F6F8FB" opacity={0.08} dx={-120} />
+    <div><div className="relative flex flex-col items-start justify-between gap-5 overflow-hidden rounded-md bg-brand p-6 text-paper sm:flex-row sm:items-center sm:p-8">
       <div className="relative"><h2 className="text-2xl font-semibold !text-paper">{text}</h2><p className="mt-1 text-paper/80">It takes a few minutes and costs nothing.</p></div>
       <Link to={`/dashboard/applications/new?type=${type}`} className="btn-gold relative shrink-0 sm:px-6">{label}</Link>
-    </div></Reveal>
+    </div></div>
   </section>
 );
 
@@ -59,10 +58,10 @@ function RuledList({ items, notice = false }: { items: [string, string, string][
   return (
     <ul className={`divide-y divide-slate/15 overflow-hidden rounded-md border border-slate/15 bg-white ${notice ? "border-l-4 border-l-gold" : ""}`}>
       {items.map(([icon, t, d], i) => (
-        <li key={t}><Reveal delay={i * 50}><div className="grid gap-1 px-4 py-4 sm:grid-cols-[minmax(0,16rem)_1fr] sm:items-baseline sm:gap-8 sm:px-6">
+        <li key={t}><div><div className="grid gap-1 px-4 py-4 sm:grid-cols-[minmax(0,16rem)_1fr] sm:items-baseline sm:gap-8 sm:px-6">
           <h3 className="flex items-center gap-3 text-lg font-semibold"><Icon name={icon} size={20} className="shrink-0 text-gold-dark" />{t}</h3>
           <p className="text-sm leading-relaxed">{d}</p>
-        </div></Reveal></li>
+        </div></div></li>
       ))}
     </ul>
   );
@@ -72,9 +71,9 @@ function OpenColumns({ items }: { items: [string, string, string][] }) {
   return (
     <div className="grid gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
       {items.map(([icon, t, d], i) => (
-        <Reveal key={t} delay={i * 70} className={`lg:border-l lg:border-slate/20 lg:pl-6 ${i === 0 ? "lg:border-l-0 lg:pl-0" : ""}`}>
+        <div key={t} className={`lg:border-l lg:border-slate/20 lg:pl-6 ${i === 0 ? "lg:border-l-0 lg:pl-0" : ""}`}>
           <Icon name={icon} size={28} className="text-gold-dark" /><h3 className="mt-3 text-lg font-semibold">{t}</h3><p className="mt-1 max-w-[16rem] text-sm leading-relaxed">{d}</p>
-        </Reveal>
+        </div>
       ))}
     </div>
   );
@@ -110,7 +109,7 @@ function Manifesto({ items }: { items: [string, string][] }) {
   return (
     <ol className="border-b border-slate/20">
       {items.map(([t, d], i) => (
-        <li key={t} className="border-t border-slate/20"><Reveal delay={i * 60}><div className="grid gap-2 py-6 md:grid-cols-[1.1fr_1fr] md:gap-12 md:py-8"><h3 className="text-2xl font-semibold sm:text-3xl">{t}</h3><p className="max-w-md self-center">{d}</p></div></Reveal></li>
+        <li key={t} className="border-t border-slate/20"><div><div className="grid gap-2 py-6 md:grid-cols-[1.1fr_1fr] md:gap-12 md:py-8"><h3 className="text-2xl font-semibold sm:text-3xl">{t}</h3><p className="max-w-md self-center">{d}</p></div></div></li>
       ))}
     </ol>
   );
@@ -127,7 +126,7 @@ export const NotFound = () => (
 /* ---------------------------------------------------------------- Sell land */
 export const SellLand = () => (
   <>
-    <Hero tone="sand" title="Sell your land to us"
+    <Hero tone="gold" title="Sell your land to us"
       lead="Send your property details and we will tell you whether we want to proceed. Nothing is binding until ownership is verified and terms are agreed."
       actions={<><Link to="/dashboard/applications/new?type=LAND_SELL" className="btn-primary sm:px-6">Start a land-sale inquiry</Link><a href="#ready" className="btn-ghost sm:px-6">What to keep ready</a></>}
       art={<Photo name="sell-land" alt="Agricultural land" className="block aspect-[14/10] w-full rounded-md object-cover shadow-xl shadow-black/10" fallback={<FieldsScene className="block h-auto w-full rounded-md shadow-xl shadow-black/10" />} />} />
@@ -224,14 +223,14 @@ export const HowItWorks = () => (
         ["What if I don’t hear back?", "Check your dashboard for the latest status, then contact us with your reference number."],
       ]} />
     </Section>
-    <section className="mx-auto max-w-6xl px-4 pb-14"><Reveal><div className="flex flex-col items-start justify-between gap-5 rounded-md bg-brand p-6 text-paper sm:flex-row sm:items-center sm:p-8"><h2 className="text-2xl font-semibold !text-paper">Ready to begin?</h2><div className="flex flex-col gap-3 sm:flex-row"><Link to="/dashboard/applications/new?type=LAND_SELL" className="btn-gold">Sell land</Link><Link to="/dashboard/applications/new?type=LAND_LOAN" className="btn border border-paper/40 text-paper hover:bg-white/10">Loan against land</Link></div></div></Reveal></section>
+    <section className="mx-auto max-w-6xl px-4 pb-14"><div><div className="flex flex-col items-start justify-between gap-5 rounded-md bg-brand p-6 text-paper sm:flex-row sm:items-center sm:p-8"><h2 className="text-2xl font-semibold !text-paper">Ready to begin?</h2><div className="flex flex-col gap-3 sm:flex-row"><Link to="/dashboard/applications/new?type=LAND_SELL" className="btn-gold">Sell land</Link><Link to="/dashboard/applications/new?type=LAND_LOAN" className="btn border border-paper/40 text-paper hover:bg-white/10">Loan against land</Link></div></div></div></section>
   </>
 );
 
 /* ------------------------------------------------------------------------ About */
 export const About = () => (
   <>
-    <Hero tone="sand" title={`About ${APP_NAME}`}
+    <Hero tone="gold" title={`About ${APP_NAME}`}
       lead="We buy land and arrange loans against land. This website lets landowners send their property details in a structured form, so that every submission is reviewed and answered."
       art={<div className="mx-auto w-full max-w-xs"><Photo name="owner" alt="The owner" className="block aspect-[4/5] w-full rounded-md object-cover shadow-xl shadow-black/10" fallback={<SealMark name={APP_NAME} className="block h-auto w-full drop-shadow-md" />} /></div>} />
     <Section title="How we work">
@@ -246,7 +245,7 @@ export const About = () => (
         </dl>
       ) : <Alert kind="info">Add the company’s registered name, registration number and address here before launch, by setting <code>VITE_COMPANY_NAME</code>, <code>VITE_COMPANY_REG</code> and <code>VITE_COMPANY_ADDRESS</code> in <code>frontend/.env</code>. Include any licence numbers that apply to lending.</Alert>}
     </Section></section>
-    <section className="mx-auto max-w-6xl px-4 py-14"><Reveal><div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center"><h2 className="text-2xl font-semibold">Questions before you apply?</h2><Link to="/contact" className="btn-primary">Contact us</Link></div></Reveal></section>
+    <section className="mx-auto max-w-6xl px-4 py-14"><div><div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center"><h2 className="text-2xl font-semibold">Questions before you apply?</h2><Link to="/contact" className="btn-primary">Contact us</Link></div></div></section>
   </>
 );
 
@@ -267,7 +266,7 @@ export function Contact() {
       <Hero tone="field" title="Contact us" lead="For anything about an existing application, include its reference number so we can find it quickly." />
       <section className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:py-14 lg:grid-cols-[1fr_1.2fr]">
         <div className="space-y-4">
-          <a href={`mailto:${CONTACT_EMAIL}`} className="panel flex items-center gap-4 hover:shadow-md"><IconTile name="mail" tone="gold" /><span><span className="block text-sm text-slate-500">Email</span><span className="break-all font-semibold text-ink">{CONTACT_EMAIL}</span></span></a>
+          {CONTACT_EMAIL && <a href={`mailto:${CONTACT_EMAIL}`} className="panel flex items-center gap-4 hover:shadow-md"><IconTile name="mail" tone="gold" /><span><span className="block text-sm text-slate-500">Email</span><span className="break-all font-semibold text-ink">{CONTACT_EMAIL}</span></span></a>}
           {CONTACT_HOURS && <div className="panel flex items-center gap-4"><IconTile name="clock" tone="gold" /><span><span className="block text-sm text-slate-500">Hours</span><span className="font-semibold">{CONTACT_HOURS}</span></span></div>}
           <div className="panel flex gap-4 border-l-4 border-l-gold"><IconTile name="file" tone="light" /><p className="text-sm">Already applied? Your reference looks like <b className="whitespace-nowrap">LAND-2026-000128</b>. You’ll find it in your confirmation email and on your dashboard.</p></div>
         </div>
@@ -319,7 +318,7 @@ export const Privacy = () => (
     ["Who can see it", <p key="a">You, and our authorised staff. Documents are stored privately and are never attached to emails. Staff access to documents is logged.</p>],
     ["Sharing with others", <p key="a">We do not share your details with an external buyer or lender unless you give separate consent on the application form. You will see exactly who we shared them with in our records.</p>],
     ["How long we keep it", <p key="a">As long as needed for the purposes above, or as the law requires. Tell us if you want something removed.</p>],
-    ["Your choices", <p key="a">You can ask us to correct or delete your personal information by writing to {CONTACT_EMAIL}. You can withdraw an inquiry from your account at any time before negotiation begins.</p>],
+    ["Your choices", <p key="a">You can ask us to correct or delete your personal information by writing to {CONTACT_EMAIL || "us through the contact page"}. You can withdraw an inquiry from your account at any time before negotiation begins.</p>],
     ["Cookies", <p key="a">We use one session cookie to keep you logged in. We do not use advertising or tracking cookies.</p>],
     ["Please don’t send", <p key="a">Do not submit Aadhaar or PAN numbers, bank details or passwords through this website. If we need sensitive documents, we will tell you how to share them safely.</p>],
   ]} />
@@ -332,6 +331,6 @@ export const Terms = () => (
     ["Verification", <p key="a">We verify ownership and legal validity independently before any transaction. Documents you upload do not by themselves prove ownership.</p>],
     ["Loans", <ul key="a"><li>We lend only where we are legally permitted to.</li><li>We may introduce you to an external lender, but only with your separate consent.</li><li>A status such as “Approved for next stage” is not a loan approval.</li><li>Nothing is secured on your land until formal documents are signed.</li></ul>],
     ["Withdrawing", <p key="a">You can withdraw an inquiry from your account until we begin discussing terms. After that, please contact us.</p>],
-    ["Contact", <p key="a">Questions about these terms: {CONTACT_EMAIL}.</p>],
+    ["Contact", <p key="a">Questions about these terms: {CONTACT_EMAIL || "use the contact page"}.</p>],
   ]} />
 );

@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
-import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { api, ApiError } from "../lib/api";
 import { useAuth } from "../lib/auth";
 import { areaHint, day, inr, inrWords, STATES, STATUS_HELP, TYPE_LABEL, UNIT_LABEL } from "../lib/format";
@@ -95,7 +95,7 @@ export function NewApplication() {
   const discard = () => { try { localStorage.removeItem(draftKey); } catch { /* ignore */ } setDraft(null); setDecided(true); };
   const set = (k: string, v: any) => setF((p) => ({ ...p, [k]: v }));
   const text = (k: keyof typeof blank, props: any = {}) => <input className="input" value={f[k] as string} onChange={(e) => set(k, e.target.value)} {...props} />;
-  const loan = type === "LAND_LOAN"; const needExternal = loan && f.funding_route !== "DIRECT";
+  const loan = type === "LAND_LOAN"; const minOwners = f.ownership_type === "JOINT" ? 2 : 1; const needExternal = loan && f.funding_route !== "DIRECT";
 
   const submit = async (e: FormEvent) => {
     e.preventDefault(); setErr(""); setBusy(true);
@@ -108,12 +108,13 @@ export function NewApplication() {
     else body.sale = { expected_selling_price: f.expected_selling_price, price_negotiable: f.price_negotiable, ownership_document_available: f.ownership_document_available, patta_available: f.patta_available, chitta_available: f.chitta_available, encumbrance_certificate_available: f.encumbrance_certificate_available, title_deed_available: f.title_deed_available, additional_information: f.additional_information || null };
     try {
       const r = await api("/applications", { body });
+      const failed: string[] = [];
       for (const file of Array.from(files.current?.files ?? [])) {
         const form = new FormData(); form.append("document_type", file.type === "application/pdf" ? "OTHER" : "PHOTO"); form.append("file", file);
-        try { await api(`/applications/${r.id}/documents`, { form }); } catch { /* shown on the detail page; the application itself is saved */ }
+        try { await api(`/applications/${r.id}/documents`, { form }); } catch (x) { failed.push(`${file.name}: ${(x as ApiError).message}`); }
       }
       try { localStorage.removeItem(draftKey); } catch { /* ignore */ }
-      nav(`/dashboard/applications/${r.id}?submitted=1`);
+      nav(`/dashboard/applications/${r.id}?submitted=1`, { state: { failed } });
     } catch (x) { setErr((x as ApiError).message); setBusy(false); top.current?.scrollIntoView({ behavior: "smooth" }); }
   };
 
@@ -154,8 +155,8 @@ export function NewApplication() {
         <div className="space-y-2 sm:col-span-2"><p className="label">Facilities</p><div className="flex flex-wrap gap-4"><Check label="Road access" checked={f.road_access} onChange={(v) => set("road_access", v)} /><Check label="Water available" checked={f.water_availability} onChange={(v) => set("water_availability", v)} /><Check label="Electricity available" checked={f.electricity_availability} onChange={(v) => set("electricity_availability", v)} /></div></div>
       </Section></div>
       <div data-step="2" hidden={step !== 2}><Section title="Ownership and legal status">
-        <Field label="Ownership"><select className="input" value={f.ownership_type} onChange={(e) => set("ownership_type", e.target.value)}>{["INDIVIDUAL", "JOINT", "INHERITED", "OTHER"].map((v) => <option key={v} value={v}>{v[0] + v.slice(1).toLowerCase()}</option>)}</select></Field>
-        <Field label="Number of owners"><input className="input" type="number" min={1} max={10} value={f.owner_count} onChange={(e) => { const n = Math.max(1, Math.min(10, Number(e.target.value) || 1)); setF((p) => ({ ...p, owner_count: n, owners: p.owners.slice(0, n) })); }} /></Field>
+        <Field label="Ownership"><select className="input" value={f.ownership_type} onChange={(e) => { const v = e.target.value; setF((p) => ({ ...p, ownership_type: v, owner_count: v === "JOINT" ? Math.max(2, p.owner_count) : p.owner_count })); }}>{["INDIVIDUAL", "JOINT", "INHERITED", "OTHER"].map((v) => <option key={v} value={v}>{v[0] + v.slice(1).toLowerCase()}</option>)}</select></Field>
+        <Field label="Number of owners"><input className="input" type="number" min={minOwners} max={10} value={f.owner_count} onChange={(e) => { const n = Math.max(minOwners, Math.min(10, Number(e.target.value) || 1)); setF((p) => ({ ...p, owner_count: n, owners: p.owners.slice(0, n) })); }} /></Field>
         {Array.from({ length: f.owner_count }).map((_, i) => <Field key={i} label={`Owner ${i + 1} name`}><input className="input" value={f.owners[i] ?? ""} onChange={(e) => { const o = [...f.owners]; o[i] = e.target.value; set("owners", o); }} /></Field>)}
         <div className="space-y-2 sm:col-span-2"><p className="label">Which of these do you have?</p><div className="flex flex-wrap gap-4">
           <Check label="Ownership documents" checked={f.ownership_document_available} onChange={(v) => set("ownership_document_available", v)} />
@@ -197,26 +198,30 @@ export function NewApplication() {
 }
 
 export function ApplicationDetail() {
-  const { id } = useParams(); const [q] = useSearchParams();
+  const { id } = useParams(); const [q] = useSearchParams(); const failed: string[] = useLocation().state?.failed ?? [];
   const [a, setA] = useState<any>(null); const [err, setErr] = useState("");
   const load = () => api(`/applications/${id}`).then(setA).catch((e) => setErr(e.message));
   useEffect(() => { load(); }, [id]);
   const withdraw = async () => { if (!confirm("Withdraw this application? You will not be able to undo this.")) return; try { setA(await api(`/applications/${id}/withdraw`, { body: {} })); } catch (x) { setErr((x as ApiError).message); } };
   if (err && !a) return <div className="mx-auto max-w-3xl px-4 py-10"><Alert>{err}</Alert></div>;
   if (!a) return <Spinner />;
+  const open = !["WITHDRAWN", "CLOSED", "REJECTED", "COMPLETED"].includes(a.status);
+  const message = ["SUBMITTED", "WITHDRAWN"].includes(a.status) ? null : [...a.history].reverse().find((h: any) => h.new_status === a.status)?.remarks;
   const canWithdraw = ["SUBMITTED", "UNDER_REVIEW", "MORE_INFORMATION_REQUIRED", "QUALIFIED", "CONTACTED"].includes(a.status);
   return (
     <div className="mx-auto max-w-5xl space-y-5 px-4 py-6 sm:py-10">
       <Link to="/dashboard" className="text-sm underline">← All applications</Link>
       {q.get("submitted") && <Alert kind="ok">Received. Your reference number is {a.application_number}. We have emailed a confirmation.</Alert>}
+      {failed.length > 0 && <Alert>Your inquiry was saved, but these files were not uploaded. Add them again under Files. {failed.join("; ")}</Alert>}
       {err && <Alert>{err}</Alert>}
       <div className={`panel ${edge(a.status)}`}>
         <div className="flex flex-wrap items-start justify-between gap-3"><div><h1 className="text-2xl font-semibold sm:text-3xl">{a.application_number}</h1><p className="text-sm text-slate-500">{TYPE_LABEL[a.application_type]} · submitted {day(a.submitted_at)}</p></div><StatusBadge status={a.status} /></div>
-        <p className="mt-3 rounded bg-paper p-3 text-sm">{STATUS_HELP[a.status]}</p>
+        {message ? <div className="mt-3 rounded bg-paper p-3"><p className="text-sm text-slate-500">Our message to you</p><p className="mt-0.5 whitespace-pre-wrap font-medium text-ink">{message}</p></div> : <p className="mt-3 rounded bg-paper p-3 text-sm">{STATUS_HELP[a.status]}</p>}
+        {a.status === "MORE_INFORMATION_REQUIRED" && <div className="mt-3 flex flex-wrap gap-2"><a href="#files" className="btn-primary">Add files</a><Link className="btn-ghost" to={`/contact?ref=${a.application_number}`}>Reply with a message</Link></div>}
       </div>
       <Details a={a} />
       <div className="grid gap-4 md:grid-cols-2">
-        <section className="panel"><h2 className="mb-2 text-lg font-semibold">Files</h2><Docs docs={a.documents} />{!["WITHDRAWN", "CLOSED", "REJECTED", "COMPLETED"].includes(a.status) && <Uploader appId={a.id} onDone={load} />}</section>
+        <section id="files" className="panel scroll-mt-20"><h2 className="mb-2 text-lg font-semibold">Files</h2><Docs docs={a.documents} />{open && <Uploader appId={a.id} onDone={load} />}</section>
         <section className="panel"><h2 className="mb-3 text-lg font-semibold">Progress</h2><Timeline history={a.history} /></section>
       </div>
       <div className="flex flex-wrap gap-3"><Link className="btn-primary" to={`/contact?ref=${a.application_number}`}>Message us about this</Link>{canWithdraw && <button className="btn-ghost" onClick={withdraw}>Withdraw this application</button>}</div>

@@ -5,7 +5,7 @@ import { useAuth } from "../lib/auth";
 import { Alert, Check, Field } from "../components/ui";
 import { Icon } from "../components/icons";
 
-type Side = { tone: "ink" | "sand"; title: string; items: [string, string, string][] };
+type Side = { tone: "ink" | "gold"; title: string; items: [string, string, string][] };
 const Shell = ({ title, children, side, icon }: { title: string; children: React.ReactNode; side?: Side; icon?: string }) => (
   <div className={`mx-auto px-4 py-8 sm:py-12 ${side ? "grid max-w-5xl items-start gap-10 lg:grid-cols-2" : "max-w-md"}`}>
     <div className={side ? "mx-auto w-full max-w-md" : ""}>
@@ -13,9 +13,9 @@ const Shell = ({ title, children, side, icon }: { title: string; children: React
       <h1 className="mb-5 text-2xl font-semibold sm:text-3xl">{title}</h1><div className="panel space-y-4">{children}</div>
     </div>
     {side && (
-      <aside className={`hidden rounded-md p-8 lg:block ${side.tone === "ink" ? "bg-brand text-paper" : "bg-[#FBEFD5]"}`}>
+      <aside className={`hidden rounded-md p-8 lg:block ${side.tone === "ink" ? "bg-brand text-paper" : "bg-gold text-ink"}`}>
         <h2 className={`text-2xl font-semibold ${side.tone === "ink" ? "!text-paper" : ""}`}>{side.title}</h2>
-        <ul className="mt-6 space-y-5">{side.items.map(([i, t, d]) => (<li key={t} className="flex gap-4"><span className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md ${side.tone === "ink" ? "bg-white/10 text-gold" : "bg-white text-ink"}`}><Icon name={i} /></span><div><p className="font-semibold">{t}</p><p className={`text-sm ${side.tone === "ink" ? "text-paper/80" : "text-slate-500"}`}>{d}</p></div></li>))}</ul>
+        <ul className="mt-6 space-y-5">{side.items.map(([i, t, d]) => (<li key={t} className="flex gap-4"><span className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md ${side.tone === "ink" ? "bg-white/10 text-gold" : "bg-white text-ink"}`}><Icon name={i} /></span><div><p className="font-semibold">{t}</p><p className={`text-sm ${side.tone === "ink" ? "text-paper/80" : ""}`}>{d}</p></div></li>))}</ul>
       </aside>
     )}
   </div>
@@ -25,7 +25,7 @@ const REGISTER_SIDE: Side = { tone: "ink", title: "What your free account gives 
   ["search", "Track every inquiry", "See the status and every update in one place, with a reference number for each."],
   ["upload", "Add photos and papers privately", "Files are stored privately and only you and our staff can open them."],
   ["mail", "Hear from us at each step", "We email you when the status changes, so you never need to chase."]] };
-const LOGIN_SIDE: Side = { tone: "sand", title: "Welcome back", items: [
+const LOGIN_SIDE: Side = { tone: "gold", title: "Welcome back", items: [
   ["clock", "Pick up where you left off", "Check what has changed on your inquiries since you last visited."],
   ["file", "Add what we asked for", "If we need more information, you will see our message at the top of the application."],
   ["check", "Withdraw if plans change", "You can withdraw an inquiry yourself until we start discussing terms."]] };

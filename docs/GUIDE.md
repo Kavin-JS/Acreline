@@ -337,10 +337,10 @@ The frontend is type-checked and built with `npm run build`, which on Vercel als
 | Logo | Put `logo.svg` in `frontend/public/` (about 32 px high) |
 | Photos | Add `hero.jpg`, `sell-land.jpg`, `loan.jpg`, `owner.jpg` to `frontend/public/photos/` (see the README there). They replace the drawings automatically. |
 | Company details | `VITE_COMPANY_NAME`, `VITE_COMPANY_REG`, `VITE_COMPANY_ADDRESS` |
-| Colours | `frontend/tailwind.config.js` (palette) and `frontend/src/index.css` (the `.bg-brand` gradient and buttons) |
+| Colours | `frontend/tailwind.config.js` (palette) and `frontend/src/index.css` (the `.bg-brand` colour and buttons) |
 | Fonts | Swap the `@fontsource` packages in `frontend/src/main.tsx` and `tailwind.config.js` |
 | Wording | Page text lives in `frontend/src/pages/` (public.tsx, info.tsx) |
-| Remove the 3D hero | In `pages/public.tsx` replace `<HeroMap />` with `<ParcelMap />` |
+| Remove the 3D hero | In `pages/public.tsx` replace `<HeroMap />` with `<ParcelMap className="block h-auto w-full" />` |
 | Legal text | Replace the starter text in `Privacy` and `Terms` (in `pages/info.tsx`) with your lawyer's version |
 
 ---
@@ -364,7 +364,7 @@ The first local runs hit environment problems (a Linux shell that needs a differ
 Feedback was that it did not look good and was not mobile-friendly. We introduced a visual language drawn from land records (a village survey sketch), a better palette and type, a mobile menu, 44-pixel tap targets, a step-by-step application form, plain-language status explanations, cards instead of tables on phones, and a clearer admin overview and application page. From this point, screens were checked in a real browser at phone and desktop sizes.
 
 ### Phase 4: 3D and scroll effects
-A WebGL hero scene (extruded land plots, a glowing "Your land" plot, survey stones, a road) that responds to the mouse and flattens as you scroll; reveal-on-scroll, hover tilt, parallax, and a scroll-linked steps line. It loads separately, pauses when off-screen, is lighter on phones, and falls back to a flat map for visitors who prefer reduced motion or lack WebGL.
+A WebGL hero scene (extruded land plots, a glowing "Your land" plot, survey stones, a road) that responds to the mouse and flattens as you scroll, and a scroll-linked steps line. It loads separately, pauses when off-screen, is lighter on phones, and falls back to a flat map for visitors who prefer reduced motion or lack WebGL.
 
 ### Phase 5: Giving every page its own character
 Feedback: the same image appeared everywhere and pages felt empty. We removed the repeated map, gave each page its own illustration and real content (document checklists, comparison table, FAQs, a journey timeline), replaced the sign-in side images with useful lists, added a working contact form (with a backend endpoint, rate limiting and a spam trap), a richer footer, and proper Privacy and Terms pages with a table of contents.
@@ -379,7 +379,7 @@ A profile page; draft saving on the application form; live help for areas and mo
 Two concerns were raised: the admin could not clearly reject a proposal, and the admin area did not feel secure. We added a Decision panel (move forward, ask for information, decline with a reason and a courteous email), a **separate staff sign-in**, database-backed lockout, owner alerts, shorter staff sessions, an optional network allowlist, a Security page showing the audit trail, security headers, and `SECURITY.md`. We also added slots for real photos and a logo, and showed company details in the page chrome.
 
 ### Phase 9: Rebrand and new look
-The working name changed twice: **LandConnect**, then **Cadastra**, then **Acreline** (easy to say and spell; it means the boundary line of an acre). Names were checked by web search: "Aurum Terra", "Landora" (a land-ownership game plus a regulator-warned forex firm), "Plotwise" (an existing Indian plot dealer) and "Acrova" were rejected because of existing use. The business phone number was removed from the site. The palette moved from green and gold to a navy-to-teal gradient with a saffron accent, the heading font changed to Playfair Display (with lining numerals), and every illustration, the 3D scene, the emails and the favicon were recoloured.
+The working name changed twice: **LandConnect**, then **Cadastra**, then **Acreline** (easy to say and spell; it means the boundary line of an acre). Names were checked by web search: "Aurum Terra", "Landora" (a land-ownership game plus a regulator-warned forex firm), "Plotwise" (an existing Indian plot dealer) and "Acrova" were rejected because of existing use. The business phone number was removed from the site. The palette moved from green and gold to a navy-to-teal gradient with a saffron accent, the heading font changed to Playfair Display (with lining numerals), and every illustration, the 3D scene, the emails and the favicon were recoloured. Later the gradients were flattened to plain navy and saffron, the site moved to one typeface, Anek Latin, and the fade-in and tilt effects were removed.
 
 ---
 

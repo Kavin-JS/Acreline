@@ -12,19 +12,19 @@ const Palm = ({ x, y, s = 1, lean = 0 }: { x: number; y: number; s?: number; lea
 /** Sell-land page: sunrise over terraced fields with a survey boundary stone. */
 export function FieldsScene({ className = "" }: { className?: string }) {
   const bands = [
-    { d: "M0 285 C120 268 260 296 380 278 C460 266 520 276 560 272 L560 400 L0 400z", f: "#3F94A8", y: 285 },
-    { d: "M0 318 C140 300 250 330 400 308 C470 298 520 306 560 303 L560 400 L0 400z", f: "#2F7F94", y: 318 },
-    { d: "M0 352 C130 336 270 366 420 344 C490 334 530 340 560 338 L560 400 L0 400z", f: "#206B80", y: 352 },
+    { d: "M0 285 C120 268 260 296 380 278 C460 266 520 276 560 272 L560 400 L0 400z", f: "#8FB565", y: 285 },
+    { d: "M0 318 C140 300 250 330 400 308 C470 298 520 306 560 303 L560 400 L0 400z", f: "#6E9A4B", y: 318 },
+    { d: "M0 352 C130 336 270 366 420 344 C490 334 530 340 560 338 L560 400 L0 400z", f: "#4F7C38", y: 352 },
   ];
   return (
     <svg viewBox="0 0 560 400" className={className} role="img" aria-label="Illustration of terraced fields at sunrise with a survey boundary stone">
       <rect width="560" height="400" rx="10" fill="#FBEBCB" />
       <circle cx="410" cy="140" r="96" fill="#F2A93B" opacity=".12" /><circle cx="410" cy="140" r="68" fill="#F2A93B" opacity=".2" /><circle cx="410" cy="140" r="42" fill="#F2A93B" />
       <g fill="none" stroke="#0A1F33" strokeWidth="1.8" strokeLinecap="round"><path d="M150 96 q8 -8 16 0 q8 -8 16 0" /><path d="M214 66 q6 -6 12 0 q6 -6 12 0" /><path d="M100 140 q5 -5 10 0 q5 -5 10 0" /></g>
-      <path d="M0 220 C80 190 160 205 240 195 C330 183 430 215 560 190 L560 400 L0 400z" fill="#B7D0DC" />
-      <path d="M0 250 C100 225 200 245 300 232 C400 220 480 245 560 232 L560 400 L0 400z" fill="#7FB0C2" />
+      <path d="M0 220 C80 190 160 205 240 195 C330 183 430 215 560 190 L560 400 L0 400z" fill="#C9D8B4" />
+      <path d="M0 250 C100 225 200 245 300 232 C400 220 480 245 560 232 L560 400 L0 400z" fill="#ABC588" />
       {bands.map((b, i) => (<g key={i}><path d={b.d} fill={b.f} />{[10, 20].map((o) => <path key={o} d={b.d.split(" L")[0]} transform={`translate(0 ${o})`} fill="none" stroke="#F6F8FB" strokeOpacity=".16" strokeWidth="1.4" />)}</g>))}
-      <path d="M0 382 C150 370 300 392 560 374 L560 400 L0 400z" fill="#0F3252" />
+      <path d="M0 382 C150 370 300 392 560 374 L560 400 L0 400z" fill="#2E5426" />
       <Palm x={88} y={300} /><Palm x={134} y={312} s={0.72} lean={7} /><Palm x={524} y={282} s={0.82} lean={-4} />
       <g transform="translate(398 322)"><rect y="6" width="64" height="48" rx="6" fill="#061625" opacity=".25" /><rect width="64" height="48" rx="6" fill="#F6F8FB" /><path d="M0 8a8 8 0 0 1 8-8h48a8 8 0 0 1 8 8v6H0z" fill="#F2A93B" /><text x="32" y="36" textAnchor="middle" fontSize="14" fontWeight="700" fill="#0A1F33" fontFamily="Public Sans, sans-serif">142/3A</text></g>
     </svg>
@@ -126,10 +126,10 @@ const Plan = ({ bg, children, label }: { bg: string; children: React.ReactNode; 
 );
 
 export const PlanAgri = () => (
-  <Plan bg="#D9E8EE" label="Plan view of a farm plot with crop rows, a well and a tree">
-    {[0, 1, 2, 3, 4, 5, 6].map((i) => <path key={i} d={`M10 ${22 + i * 11} C 50 ${16 + i * 11} 100 ${30 + i * 11} 150 ${22 + i * 11}`} fill="none" stroke={i % 2 ? "#3F94A8" : "#206B80"} strokeWidth="5" strokeLinecap="round" />)}
+  <Plan bg="#E3ECD3" label="Plan view of a farm plot with crop rows, a well and a tree">
+    {[0, 1, 2, 3, 4, 5, 6].map((i) => <path key={i} d={`M10 ${22 + i * 11} C 50 ${16 + i * 11} 100 ${30 + i * 11} 150 ${22 + i * 11}`} fill="none" stroke={i % 2 ? "#8FB565" : "#4F7C38"} strokeWidth="5" strokeLinecap="round" />)}
     <circle cx="132" cy="86" r="8" fill="#F6F8FB" stroke="#0A1F33" strokeWidth="2" /><circle cx="132" cy="86" r="3.5" fill="#6FA3B6" />
-    <circle cx="24" cy="92" r="9" fill="#0F3252" /><circle cx="24" cy="92" r="3" fill="#5b4a32" />
+    <circle cx="24" cy="92" r="9" fill="#2E5426" /><circle cx="24" cy="92" r="3" fill="#5b4a32" />
   </Plan>
 );
 export const PlanHome = () => (

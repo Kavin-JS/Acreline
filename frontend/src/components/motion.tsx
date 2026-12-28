@@ -11,42 +11,6 @@ export function useReducedMotion() {
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
-/** Fades and lifts its children into view once they scroll on screen. */
-export function Reveal({ children, delay = 0, tilt = false, className = "" }: { children: ReactNode; delay?: number; tilt?: boolean; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null); const reduce = useReducedMotion(); const [on, setOn] = useState(false);
-  useEffect(() => {
-    const el = ref.current; if (!el || reduce || !("IntersectionObserver" in window)) { setOn(true); return; }
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setOn(true); io.disconnect(); } }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-    io.observe(el); return () => io.disconnect();
-  }, [reduce]);
-  return <div ref={ref} className={`reveal ${tilt ? "reveal-tilt" : ""} ${on ? "is-in" : ""} ${className}`} style={{ transitionDelay: on ? `${delay}ms` : "0ms" }}>{children}</div>;
-}
-
-/** 3D hover tilt for mouse users. Does nothing on touch screens or with reduced motion. */
-export function Tilt({ children, max = 6, className = "" }: { children: ReactNode; max?: number; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null); const reduce = useReducedMotion();
-  const move = (e: React.PointerEvent) => {
-    const el = ref.current; if (!el || reduce || e.pointerType !== "mouse") return;
-    const r = el.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - 0.5; const y = (e.clientY - r.top) / r.height - 0.5;
-    el.style.transform = `perspective(900px) rotateX(${(-y * max).toFixed(2)}deg) rotateY(${(x * max).toFixed(2)}deg) translateZ(0)`;
-  };
-  const leave = () => { if (ref.current) ref.current.style.transform = ""; };
-  return <div ref={ref} onPointerMove={move} onPointerLeave={leave} className={`transition-transform duration-200 ease-out will-change-transform ${className}`}>{children}</div>;
-}
-
-/** Moves its children slower than the page while the hero scrolls away. */
-export function Parallax({ children, speed = 0.18, className = "" }: { children: ReactNode; speed?: number; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null); const reduce = useReducedMotion();
-  useEffect(() => {
-    const el = ref.current; if (!el || reduce) return; let raf = 0;
-    const run = () => { raf = 0; const y = Math.min(window.scrollY, 900); el.style.transform = `translate3d(0, ${(y * speed).toFixed(1)}px, 0)`; el.style.opacity = String(1 - clamp(y / 700) * 0.7); };
-    const on = () => { if (!raf) raf = requestAnimationFrame(run); };
-    window.addEventListener("scroll", on, { passive: true }); run();
-    return () => { window.removeEventListener("scroll", on); if (raf) cancelAnimationFrame(raf); };
-  }, [reduce, speed]);
-  return <div ref={ref} className={className}>{children}</div>;
-}
-
 /** Numbered steps with a gold line that fills as you scroll through them. */
 export function Steps({ items }: { items: [string, string][] }) {
   const ref = useRef<HTMLOListElement>(null); const reduce = useReducedMotion(); const [p, setP] = useState(0);
@@ -67,7 +31,7 @@ export function Steps({ items }: { items: [string, string][] }) {
         return (
           <li key={t} className="relative flex gap-4">
             <span className={`z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 font-serif text-lg font-semibold transition-all duration-500 ${active ? "scale-100 border-ink bg-ink text-paper" : "scale-90 border-slate/25 bg-paper text-slate-500"}`}>{i + 1}</span>
-            <div className={`transition-opacity duration-500 ${active ? "opacity-100" : "opacity-55"}`}><h3 className="text-lg font-semibold">{t}</h3><p className="mt-0.5 text-sm">{d}</p></div>
+            <div><h3 className="text-lg font-semibold">{t}</h3><p className="mt-0.5 text-sm">{d}</p></div>
           </li>
         );
       })}
@@ -102,7 +66,7 @@ export function Journey({ items }: { items: { t: string; d: string; you: string;
         return (
           <li key={it.t} className="relative pl-12 md:grid md:grid-cols-2 md:gap-20 md:pl-0">
             <span className="absolute left-0 top-0 z-10 md:left-1/2 md:-translate-x-1/2"><Stone on={on} /></span>
-            <div className={`rounded-md border bg-white p-5 transition-all duration-500 ${on ? "border-slate/15 opacity-100" : "border-slate/10 opacity-60"} ${i % 2 === 0 ? "md:col-start-1" : "md:col-start-2"}`}>
+            <div className={`rounded-md border bg-white p-5 border-slate/15 ${i % 2 === 0 ? "md:col-start-1" : "md:col-start-2"}`}>
               <p className="text-sm font-semibold text-gold-dark">Stage {i + 1}</p>
               <h3 className="mt-0.5 text-xl font-semibold">{it.t}</h3>
               <p className="mt-2 text-sm">{it.d}</p>

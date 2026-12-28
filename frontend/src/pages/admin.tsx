@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useParams, useSearchParams } from "react-router-dom";
-import { api, apiUrl, ApiError } from "../lib/api";
+import { api, apiUrl, ApiError, APP_NAME } from "../lib/api";
 import { day, dt, inr, STATUSES, STATUS_LABEL, TYPE_LABEL, UNIT_LABEL } from "../lib/format";
 import { Alert, Empty, Field, Spinner, StatusBadge, edge } from "../components/ui";
 import { Details, Docs, Timeline } from "../components/shared";
@@ -16,6 +16,10 @@ export function AdminShell() {
   );
 }
 
+/** Things the owner should know before spending time on a plot. */
+const Flags = ({ a }: { a: any }) => { const f = [a.has_legal_dispute && "Legal dispute", a.has_existing_mortgage && "Existing mortgage"].filter(Boolean); return f.length ? <p className="mt-1 text-xs font-semibold text-red-700">{f.join(", ")}</p> : null; };
+const PER_ACRE = ["ACRE", "HECTARE", "CENT"];
+
 const AppTable = ({ items }: { items: any[] }) => (
   <>
     <ul className="space-y-3 md:hidden">{items.map((a) => (
@@ -24,15 +28,15 @@ const AppTable = ({ items }: { items: any[] }) => (
         <p className="mt-1 text-sm">{a.user.full_name} · {a.user.phone}</p>
         <p className="text-sm text-slate-500">{[a.village, a.district, a.state].filter(Boolean).join(", ")}</p>
         <p className="mt-1 text-sm">{TYPE_LABEL[a.application_type]} · {a.land_area} {UNIT_LABEL[a.area_unit]} · {inr(a.amount)}</p>
-        <p className="text-xs text-slate-500">{day(a.submitted_at)}</p></Link></li>))}</ul>
+        <p className="text-xs text-slate-500">{day(a.submitted_at)}</p><Flags a={a} /></Link></li>))}</ul>
     <div className="hidden overflow-x-auto rounded-md border border-slate/15 bg-white md:block"><table className="w-full text-left text-sm">
       <thead className="border-b border-slate/15 bg-paper text-slate-500"><tr>{["Reference", "Type", "Applicant", "Location", "Area", "Amount", "Status", "Submitted"].map((h) => <th key={h} className="px-3 py-2 font-medium">{h}</th>)}</tr></thead>
       <tbody>{items.map((a) => (
         <tr key={a.id} className="border-b border-slate/10 last:border-0 hover:bg-paper/60">
-          <td className="px-3 py-2"><Link className="font-semibold text-ink underline" to={`/admin/applications/${a.id}`}>{a.application_number}</Link></td>
+          <td className="px-3 py-2"><Link className="whitespace-nowrap font-semibold text-ink underline" to={`/admin/applications/${a.id}`}>{a.application_number}</Link></td>
           <td className="px-3 py-2">{TYPE_LABEL[a.application_type]}</td><td className="px-3 py-2">{a.user.full_name}<br /><span className="text-xs text-slate-500">{a.user.phone}</span></td>
           <td className="px-3 py-2">{[a.village, a.district].filter(Boolean).join(", ")}<br /><span className="text-xs text-slate-500">{a.state}</span></td>
-          <td className="px-3 py-2">{a.land_area} {UNIT_LABEL[a.area_unit]}</td><td className="px-3 py-2">{inr(a.amount)}</td><td className="px-3 py-2"><StatusBadge status={a.status} /></td><td className="px-3 py-2">{day(a.submitted_at)}</td>
+          <td className="px-3 py-2">{a.land_area} {UNIT_LABEL[a.area_unit]}</td><td className="px-3 py-2">{inr(a.amount)}</td><td className="px-3 py-2"><StatusBadge status={a.status} /><Flags a={a} /></td><td className="whitespace-nowrap px-3 py-2">{day(a.submitted_at)}</td>
         </tr>))}</tbody></table></div>
   </>
 );
@@ -55,7 +59,7 @@ export function AdminOverview() {
     <div className="space-y-6">
       <h1 className="text-2xl font-semibold sm:text-3xl">Overview</h1>
       <div className="grid gap-4 lg:grid-cols-[1.1fr_1fr]">
-        <Link to="/admin/applications?status=SUBMITTED" className="flex flex-col justify-between rounded-md bg-brand p-6 text-paper sm:p-8">
+        <Link to="/admin/applications?view=board" className="flex flex-col justify-between rounded-md bg-brand p-6 text-paper sm:p-8">
           <div><p className="text-paper/80">Waiting for your review</p><p className="mt-1 font-serif text-6xl font-semibold leading-none text-paper">{d.pending_review}</p></div>
           <span className="mt-8 inline-block self-start border-b-2 border-gold pb-0.5 font-semibold">{d.pending_review ? "Open the queue" : "Nothing waiting"}</span>
         </Link>
@@ -100,7 +104,7 @@ function Board({ items }: { items: any[] }) {
                 <li key={a.id}><Link to={`/admin/applications/${a.id}`} className={`block rounded-md border border-slate/15 bg-white p-3 text-sm hover:shadow-md ${edge(a.status)}`}>
                   <p className="font-semibold text-ink">{a.application_number}</p><p>{a.user.full_name}</p>
                   <p className="text-xs text-slate-500">{[a.village, a.district].filter(Boolean).join(", ")}</p>
-                  <p className="mt-1 text-xs">{TYPE_LABEL[a.application_type]} · {inr(a.amount)}</p>
+                  <p className="mt-1 text-xs">{TYPE_LABEL[a.application_type]} · {inr(a.amount)}</p><Flags a={a} />
                   {key === "FINISHED" && <div className="mt-1"><StatusBadge status={a.status} /></div>}
                 </Link></li>
               ))}
@@ -149,6 +153,10 @@ export function AdminApplication() {
   useEffect(() => { load(); }, [id]);
   const run = (fn: () => Promise<any>, after?: () => void) => async (e?: FormEvent) => { e?.preventDefault(); setErr(""); setOk(""); try { const r = await fn(); if (r?.id) put(r); else await load(); setOk("Saved."); after?.(); } catch (x) { setErr((x as ApiError).message); } };
   if (!a) return err ? <Alert>{err}</Alert> : <Spinner />;
+  const p = a.property;
+  const reached = (contact_method: string) => { setContact((c) => ({ ...c, contact_method })); setTabKey("activity"); };  // the log form is ready when they come back
+  const check = [p.has_legal_dispute && "The applicant reports a legal dispute.", p.has_existing_mortgage && "The land has an existing mortgage or loan.", !(a.sale ?? a.loan)?.ownership_document_available && "They have not said they hold ownership documents.", p.owner_count > 1 && `There are ${p.owner_count} owners. All of them usually need to agree.`].filter(Boolean);
+  const rate = a.sale && p.area_sqft ? `${inr(PER_ACRE.includes(p.area_unit) ? a.amount / p.area_sqft * 43560 : a.amount / p.area_sqft)} per ${PER_ACRE.includes(p.area_unit) ? "acre" : "sq ft"}` : null;
   const base = `/admin/applications/${id}`;
   const finished = ["COMPLETED", "REJECTED", "WITHDRAWN", "CLOSED"].includes(a.status);
   const decide = run(() => api(`${base}/status`, { method: "PATCH", body: { status: dec, remarks: dec === "REJECTED" ? (dnote ? `${reason}: ${dnote}` : reason) : dnote, notify_user: dnotify } }), () => { setDec(null); setDnote(""); });
@@ -166,9 +174,11 @@ export function AdminApplication() {
         <aside className="order-first space-y-4 lg:order-none">
           <section className="panel space-y-3">
             <div><p className="text-xs text-slate-500">Applicant</p><p className="text-lg font-semibold text-ink">{a.user.full_name}</p><p className="break-all text-sm">{a.user.email}</p></div>
-            <div className="grid grid-cols-2 gap-2"><a className="btn-primary" href={`tel:${a.user.phone}`}>Call {a.user.phone}</a><a className="btn-ghost" href={`mailto:${a.user.email}`}>Email</a></div>
+            <div><p className="text-xl font-semibold text-ink">{inr(a.amount)}</p><p className="text-sm">{a.sale ? `Asking price${rate ? `, ${rate}` : ""}` : "Loan requested"}</p></div>
+            <div className="grid grid-cols-2 gap-2"><a className="btn-primary col-span-2" href={`tel:+91${a.user.phone}`} onClick={() => reached("PHONE")}>Call {a.user.phone}</a><a className="btn-ghost" target="_blank" rel="noreferrer" href={`https://wa.me/91${a.user.phone}?text=${encodeURIComponent(`Hello, this is ${APP_NAME} about your application ${a.application_number}.`)}`} onClick={() => reached("WHATSAPP")}>WhatsApp</a><a className="btn-ghost" href={`mailto:${a.user.email}?subject=${encodeURIComponent(a.application_number)}`} onClick={() => reached("EMAIL")}>Email</a></div>
             <p className="text-xs text-slate-500">Consent to share externally: <b className="text-slate">{a.external_sharing_consent_at ? dt(a.external_sharing_consent_at) : "not given"}</b></p>
           </section>
+          {check.length > 0 && <section className="panel border-l-4 border-l-red-500"><h2 className="text-lg font-semibold">Check first</h2><ul className="mt-1 space-y-1 text-sm">{check.map((c) => <li key={c as string}>{c}</li>)}</ul></section>}
           <section className="panel">
             <h2 className="mb-1 text-lg font-semibold">Decision</h2>
             {finished ? <p className="text-sm">This application is <b>{STATUS_LABEL[a.status].toLowerCase()}</b>. To reopen it, use “Other status changes” below.</p> : !dec ? (
