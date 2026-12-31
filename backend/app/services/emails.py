@@ -1,5 +1,5 @@
 import html
-from datetime import datetime, timedelta, timezone
+from datetime import timedelta
 
 import httpx
 from sqlalchemy import select
