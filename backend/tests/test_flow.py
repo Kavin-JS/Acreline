@@ -385,3 +385,16 @@ def test_daily_submission_cap():
     for _ in range(10):
         assert u.post("/api/v1/applications", json=LOAN, headers=h).status_code == 201
     assert u.post("/api/v1/applications", json=LOAN, headers=h).status_code == 429
+
+
+def test_password_reset_kills_older_reset_links():
+    c = client_from("10.9.9.9")
+    register_and_login(c, "reset@example.com")
+    for _ in range(2):
+        assert c.post("/api/v1/auth/forgot-password", json={"email": "reset@example.com"}).status_code == 200
+    with SessionLocal() as db:
+        older, newer = [re.search(r"token=([\w\-]+)", m.body_html).group(1) for m in db.scalars(
+            select(EmailOutbox).where(EmailOutbox.recipient_email == "reset@example.com",
+                                      EmailOutbox.template_name == "reset_password"))]
+    assert c.post("/api/v1/auth/reset-password", json={"token": newer, "password": "another-long-password-2"}).status_code == 200
+    assert c.post("/api/v1/auth/reset-password", json={"token": older, "password": "another-long-password-3"}).status_code == 400

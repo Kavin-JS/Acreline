@@ -249,6 +249,8 @@ def forgot(data: EmailIn, request: Request, db: Session = Depends(get_db)):
 def reset(data: ResetIn, db: Session = Depends(get_db)):
     user = _use_token(db, data.token, "reset_password")
     user.password_hash = hash_password(data.password)
+    db.execute(update(AuthToken).where(AuthToken.user_id == user.id, AuthToken.purpose == "reset_password",
+                                       AuthToken.used_at.is_(None)).values(used_at=now()))
     db.execute(update(UserSession).where(UserSession.user_id == user.id, UserSession.revoked_at.is_(None))
                .values(revoked_at=now()))
     audit(db, user, "user.password_reset", "user", user.id)
