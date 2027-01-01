@@ -6,47 +6,60 @@
 <title>Acreline · Kavin J S</title>
 <meta name="description" content="Freelance project: a land application and review system built with React and FastAPI.">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Mona+Sans:wdth,wght@75..125,400..900&display=swap">
-<style>:root{--paper:#eef1e4;--ink:#10261b;--acc:#d69a2d}
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--f:14px;--r:22px;--m:clamp(24px,3.4vw,54px);--sans:"Mona Sans",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
-html{scroll-behavior:smooth}body{background:var(--ink);color:var(--paper);font:450 19px/1.5 var(--sans);overflow-x:clip;overflow-wrap:anywhere}
-a{color:inherit}:focus-visible{outline:3px solid currentColor;outline-offset:4px}
-.light{--bg:var(--paper);--fg:var(--ink)}.dark{--bg:var(--ink);--fg:var(--paper)}
-section,header,footer{background:var(--bg);color:var(--fg);position:relative;padding:calc(var(--f) + var(--m)) calc(var(--f) + var(--m)) 80px}
-.bezel{position:fixed;inset:var(--f);border-radius:var(--r);box-shadow:0 0 0 200vmax var(--ink),inset 0 0 0 1.5px #8884;pointer-events:none;z-index:20}
-header{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
-.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.mono{font:600 15px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.03em}
-.dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;background:var(--acc);margin-right:.5em}
-.giant{font-weight:900;font-stretch:75%;text-transform:uppercase;line-height:.85;white-space:nowrap;display:block;width:max-content;font-size:11vw}
-.art{display:block;align-self:center;width:min(100%,760px);max-height:42svh;fill:none;stroke:currentColor;stroke-width:2}
-.art text{fill:currentColor;stroke:none;font:600 15px var(--mono)}
-.lead{font-size:clamp(22px,2.4vw,34px);line-height:1.3;max-width:32ch}
-h2{font-size:clamp(44px,8vw,110px);font-weight:900;font-stretch:75%;text-transform:uppercase;line-height:.9;margin-bottom:32px}
-.list{list-style:none}.list li{display:grid;grid-template-columns:1fr 2fr;gap:16px;padding:14px 0;border-top:2px solid var(--fg)}
-.nums{display:flex;flex-wrap:wrap;gap:32px 56px}.nums b{display:block;font-size:clamp(56px,9vw,120px);font-weight:900;font-stretch:75%;line-height:.9}.nums div{max-width:16ch}
-.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--fg);background:none;color:var(--fg);font:600 15px var(--mono);text-transform:uppercase;text-decoration:none;cursor:pointer}
-.pill.solid{background:var(--fg);color:var(--bg)}.pill:disabled{opacity:.5;cursor:default}
-pre{font:500 15px/1.6 var(--mono);border:2px solid var(--fg);border-radius:16px;padding:20px;white-space:pre-wrap;max-width:820px}
-.note{max-width:60ch;margin-top:24px}
-.shots{display:flex;flex-wrap:wrap;gap:20px}.shots figure{flex:1 1 200px;max-width:300px}.shots img{width:100%;border-radius:16px;display:block}
-@media(max-width:760px){:root{--f:6px;--r:16px}.list li{grid-template-columns:1fr;gap:4px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;800&display=swap">
+<style>
+/* Hallmark · shape: Station Sequence · genre: modern-minimal · theme: Wayfind (by request) · redesign: full · copy: verbatim
+ * hero: Stage · nav: signage bar · footer: ink plate · imagery: the product drawing · signature: the parcel map beside the name plate · wayfind: platform
+ * axes: light/mono/cool · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, long prose broken into ruled rows */
+/* Hallmark · waive 80 · role="img" labelled drawing of made-up land parcels · the page already ships this parcel map and says it is made up */
+/* Hallmark · waive 77 · "What it does" is two plates, "Run it" a command block · the words are verbatim, so neither section can gain mass without adding content */
+/* Hallmark · dismissed 23 · amber figures on the ink band are how Wayfind sets figures */
+/* Hallmark · waive 79 · hero holds the name plate and parcel map centred in one screen · space under the map is the centring; verbatim words leave nothing to add */
+@import url("./tokens.css");
+@import url("./base.css");
+.bar{border-bottom:var(--rule-bar) solid var(--color-ink)}
+.bar .container,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-sm);padding-block:var(--space-sm)}
+a{display:inline-block}a:hover{color:var(--color-accent)}a:active{transform:translateY(1px)}
+.bar a,.foot a{padding-block:var(--space-xs)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-2xl);align-items:center;padding-block:var(--space-2xl);min-height:calc(100svh - 5rem)}
+h1.name[data-fit]{font-size:min(var(--text-display),4.75rem)!important;margin-bottom:var(--space-lg)}
+.lead{margin-bottom:var(--space-lg)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 var(--space-lg);border:var(--rule-bar) solid currentColor;font-weight:800;text-decoration:none;transition:background-color var(--dur-micro) steps(1)}
+.btn.primary{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-accent-ink)}
+.btn.primary:hover{background:var(--color-ink);border-color:var(--color-ink);color:var(--color-paper)}
+.foot .btn.primary:hover{background:var(--color-paper);border-color:var(--color-paper);color:var(--color-ink)}
+.map{border:var(--rule-bar) solid var(--color-ink);background:var(--color-paper-3);padding:var(--space-lg)}
+.map svg{width:100%;height:auto;fill:none;stroke:currentColor;stroke-width:3}.map circle{fill:currentColor}
+section{padding-block:var(--section-gap-s)}section h2{margin-bottom:var(--space-xl)}
+.alt{background:var(--color-paper-2)}.ink{background:var(--color-ink);color:var(--color-paper);--color-focus:var(--color-accent-2)}
+.ink a:hover{color:var(--color-accent-2)}
+.ways{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap-columns)}
+.ways li{border:var(--rule-bar) solid var(--color-ink);background:var(--color-paper-3);padding:var(--space-lg);display:grid;align-content:start;gap:var(--space-md)}
+.rows{list-style:none;margin:0;padding:0;border-top:var(--rule-bar) solid var(--color-ink)}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:var(--space-lg);padding-block:var(--space-md);border-bottom:var(--rule-hair) solid var(--color-rule)}
+.k{font-weight:800;font-size:var(--text-lg)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap-columns)}
+.nums div{border:var(--rule-bar) solid var(--color-ink-rule);padding:var(--space-lg)}
+.nums b{display:block;font-variant-numeric:tabular-nums;font-size:var(--text-display);color:var(--color-accent-2);line-height:1}
+.note{max-width:65ch;margin-top:var(--space-xl)}
+.split{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:var(--space-2xl);align-items:start}.split .note{margin:0}
+pre{margin:0;font:400 var(--text-sm)/1.7 var(--font-body);white-space:pre-wrap;overflow-wrap:anywhere;border:var(--rule-bar) solid var(--color-ink);background:var(--color-paper-3);padding:var(--space-lg)}
+.foot{padding-block:var(--space-2xl)}.foot h2{margin:0}.pills{display:flex;flex-wrap:wrap;gap:var(--space-sm);align-items:center}
+@media(max-width:60rem){.hero,.split,.ways,.rows li,.nums{grid-template-columns:minmax(0,1fr)}.rows li{gap:var(--space-2xs)}}
+</style>
 </head>
 <body>
-<div class="bezel" aria-hidden="true"></div>
-<header class="light" id="top">
-<div class="top mono"><span><span class="dot"></span>Freelance project · React, FastAPI</span><a href="https://github.com/Kavin-JS/Acreline">GitHub ↗</a></div>
-<svg class="art" viewBox="0 0 760 340" role="img" aria-label="A drawing of made-up land parcels, one highlighted"><polygon points="40,40 230,20 250,130 60,150"/><polygon points="230,20 420,50 400,140 250,130"/><polygon points="420,50 720,25 700,160 400,140"/><polygon points="60,150 250,130 230,310 30,290"/><polygon points="250,130 400,140 430,300 230,310" fill="var(--acc)"/><polygon points="400,140 560,150 570,320 430,300"/><polygon points="560,150 700,160 730,300 570,320"/><circle cx="250" cy="130" r="5" fill="currentColor"/><circle cx="400" cy="140" r="5" fill="currentColor"/><circle cx="430" cy="300" r="5" fill="currentColor"/><circle cx="230" cy="310" r="5" fill="currentColor"/></svg>
-<div><h1 class="giant" data-fit>Acreline</h1><p class="lead">A freelance build: customers send in details of land they want to sell or borrow against, and one owner reviews every submission. A person decides; the software never approves anything.</p><div class="pills"><a class="pill solid" href="https://github.com/Kavin-JS/Acreline">Source ↗</a></div></div>
+<header id="top">
+<nav class="bar"><div class="container"><span>Freelance project, React, FastAPI</span><a href="https://github.com/Kavin-JS/Acreline">GitHub</a></div></nav>
+<div class="container hero"><div><h1 class="name" data-fit>Acreline</h1><p class="lead">A freelance build: customers send in details of land they want to sell or borrow against, and one owner reviews every submission. A person decides; the software never approves anything.</p><a class="btn primary" href="https://github.com/Kavin-JS/Acreline">Source</a></div>
+<div class="map"><svg class="art" viewBox="0 0 760 340" role="img" aria-label="A drawing of made-up land parcels, one highlighted"><polygon points="40,40 230,20 250,130 60,150"/><polygon points="230,20 420,50 400,140 250,130"/><polygon points="420,50 720,25 700,160 400,140"/><polygon points="60,150 250,130 230,310 30,290"/><polygon points="250,130 400,140 430,300 230,310" fill="var(--color-accent-2)"/><polygon points="400,140 560,150 570,320 430,300"/><polygon points="560,150 700,160 730,300 570,320"/><circle cx="250" cy="130" r="5" fill="currentColor"/><circle cx="400" cy="140" r="5" fill="currentColor"/><circle cx="430" cy="300" r="5" fill="currentColor"/><circle cx="230" cy="310" r="5" fill="currentColor"/></svg></div></div>
 </header>
 <main>
-<section class="dark"><h2>What it does</h2><ul class="list"><li><span class="mono">Customers</span><span>Register and verify email, fill a 5-step form with drafts saved on the device, upload files, follow status, withdraw.</span></li><li><span class="mono">Owner</span><span>Search and filter, flags for disputes and mortgages, move forward or decline with a reason, notes, contact log, reminders, CSV export.</span></li></ul></section>
-<section class="light"><h2>How it works</h2><ul class="list"><li><span class="mono">Frontend</span><span>React 18, TypeScript, Vite, Tailwind CSS, Three.js.</span></li><li><span class="mono">Backend</span><span>Python, FastAPI, SQLAlchemy 2, Alembic. PostgreSQL in production, SQLite on a laptop.</span></li><li><span class="mono">Sign-in</span><span>Argon2 password hashes, HTTP-only cookies with CSRF tokens. Staff sign in separately with an authenticator code.</span></li><li><span class="mono">Lockout</span><span>5 failures from one network lock that network out for 30 minutes; 30 across all networks lock the account and alert the owner.</span></li><li><span class="mono">Uploads</span><span>JPG, PNG, WebP or PDF up to 10 MB, checked by their first bytes, not just the name.</span></li><li><span class="mono">Email</span><span>Queued in an outbox and sent by a background worker, each email claimed first so two workers cannot send it twice.</span></li><li><span class="mono">Safe start</span><span>The production server refuses to start with example secrets, a local database or missing email and storage settings.</span></li></ul></section>
-<section class="dark"><h2>Where it stands</h2><div class="nums"><div><b>37</b>API endpoints</div><div><b>16</b>backend tests, run in CI</div><div><b>5</b>step application form</div></div><p class="note">The first version is complete and tested on my machine. It is not deployed. The live email and file storage connections have not been tried. The frontend has no automated tests, and there has been no professional security review. There is no public demo.</p></section>
-<section class="light"><h2>Run it</h2><p class="note" style="margin:0 0 20px">Python 3.11+ and Node 18+. Locally it uses SQLite, prints emails in the terminal and stores uploads in a folder.</p><pre>cd backend
+<section class="alt"><div class="container"><h2>What it does</h2><ul class="ways"><li><span class="k">Customers</span><span>Register and verify email, fill a 5-step form with drafts saved on the device, upload files, follow status, withdraw.</span></li><li><span class="k">Owner</span><span>Search and filter, flags for disputes and mortgages, move forward or decline with a reason, notes, contact log, reminders, CSV export.</span></li></ul></div></section>
+<section><div class="container"><h2>How it works</h2><ul class="rows"><li><span class="k">Frontend</span><span>React 18, TypeScript, Vite, Tailwind CSS, Three.js.</span></li><li><span class="k">Backend</span><span>Python, FastAPI, SQLAlchemy 2, Alembic. PostgreSQL in production, SQLite on a laptop.</span></li><li><span class="k">Sign-in</span><span>Argon2 password hashes, HTTP-only cookies with CSRF tokens. Staff sign in separately with an authenticator code.</span></li><li><span class="k">Lockout</span><span>5 failures from one network lock that network out for 30 minutes; 30 across all networks lock the account and alert the owner.</span></li><li><span class="k">Uploads</span><span>JPG, PNG, WebP or PDF up to 10 MB, checked by their first bytes, not just the name.</span></li><li><span class="k">Email</span><span>Queued in an outbox and sent by a background worker, each email claimed first so two workers cannot send it twice.</span></li><li><span class="k">Safe start</span><span>The production server refuses to start with example secrets, a local database or missing email and storage settings.</span></li></ul></div></section>
+<section class="ink"><div class="container"><h2>Where it stands</h2><div class="nums"><div><b>37</b>API endpoints</div><div><b>16</b>backend tests, run in CI</div><div><b>5</b>step application form</div></div><p class="note">The first version is complete and tested on my machine. It is not deployed. The live email and file storage connections have not been tried. The frontend has no automated tests, and there has been no professional security review. There is no public demo.</p></div></section>
+<section><div class="container split"><div><h2>Run it</h2><p class="note">Python 3.11+ and Node 18+. Locally it uses SQLite, prints emails in the terminal and stores uploads in a folder.</p></div><pre>cd backend
 python -m venv .venv &amp;&amp; source .venv/bin/activate
 pip install -r requirements.txt
 python -m app.scripts.create_admin
@@ -55,9 +68,9 @@ uvicorn app.main:app --reload --port 8000
 # second terminal
 cd frontend
 cp .env.example .env
-npm install &amp;&amp; npm run dev</pre></section>
-<footer class="dark"><h2>Source</h2><div class="pills"><a class="pill solid" href="https://github.com/Kavin-JS/Acreline">Code on GitHub ↗</a><a class="pill" href="https://kavinjs.me">kavinjs.me ↗</a><a class="pill" href="#top">Back to top ↑</a></div><p class="note mono">Built by Kavin J S</p></footer>
+npm install &amp;&amp; npm run dev</pre></div></section>
 </main>
+<footer class="ink"><div class="container foot"><h2>Source</h2><div class="pills"><a class="btn primary" href="https://github.com/Kavin-JS/Acreline">Code on GitHub</a><a href="https://kavinjs.me">kavinjs.me</a><a href="#top">Back to top</a></div><p>Built by Kavin J S</p></div></footer>
 <script>function fit(){document.querySelectorAll('[data-fit]').forEach(el=>{el.style.fontSize='100px';const s=getComputedStyle(el.parentElement),room=el.parentElement.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight);el.style.fontSize=Math.min(100*room/el.offsetWidth,innerHeight*.28)+'px'})}
 document.fonts.ready.then(fit);addEventListener('resize',fit);fit();</script>
 </body>
