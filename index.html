@@ -1,104 +1,19 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Acreline · Kavin J S</title><meta name="description" content="Freelance project: a land application and review system built with React and FastAPI."><link rel="icon" href="data:,">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap">
-<style>
-:root{--ink:#0a1f33;--gold:#f2a93b;--paper:#f6f8fb;--field:#dde8f0;--sand:#ebddbd}
-*{box-sizing:border-box;margin:0;padding:0}html,body{overflow-x:clip}html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font:400 21px/1.5 "Anek Latin",system-ui,sans-serif}
-img{display:block;max-width:100%;height:auto}
-.wrap{max-width:1280px;margin:auto;padding:0 clamp(20px,4vw,48px)}
-h1,h2,h3{font-weight:800;font-stretch:80%;line-height:.95}
-h2{font-size:clamp(52px,7.4vw,112px);text-wrap:balance;margin-bottom:28px}
-a{color:inherit}:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
-.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;border:2px solid currentColor;border-radius:4px;background:none;color:inherit;font:700 21px "Anek Latin",system-ui,sans-serif;text-decoration:none;cursor:pointer}
-.btn:hover:not(:disabled){background:var(--gold);border-color:var(--gold);color:var(--ink)}
-.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}.btn.gold:hover{filter:brightness(1.1)}
-.btn:disabled{opacity:.35;cursor:not-allowed}
-header{background:var(--ink);color:var(--paper);min-height:100svh;position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}
-.contours{position:absolute;inset:0;width:100%;height:100%;z-index:-1;fill:none;stroke:#ffffff17;stroke-width:1.5}
-.words{padding:48px 0 48px clamp(20px,6vw,96px)}
-h1{font-size:clamp(84px,12.5vw,200px);letter-spacing:-.015em;white-space:nowrap;margin-bottom:20px;font-stretch:75%}
-.words p{font-size:clamp(23px,2vw,30px);line-height:1.38;max-width:27ch;margin-bottom:30px}
-.words .btn{margin:0 10px 10px 0}
-.stage{perspective:1700px;padding:40px 2vw}
-.board{position:relative;width:100%;aspect-ratio:83/65;background:#e9eef2;transform:rotateX(48deg) rotateZ(-22deg) scale(.9);transform-style:preserve-3d;box-shadow:-3px 4px 0 #b9c5ce,-9px 12px 0 #8fa0ad,-15px 20px 0 #6b7f8f,-50px 80px 70px #0008}
-.road{position:absolute;left:0;width:100%;top:60.5%;height:8.5%;background:#28303c}.road:after{content:"";position:absolute;left:2%;right:2%;top:46%;border-top:4px dashed #fff}
-.plot{position:absolute;border:0;cursor:pointer;background:var(--field);color:var(--ink);font:400 clamp(11px,1.3vw,20px)/1.1 "Anek Latin",sans-serif;display:grid;place-content:center;transform:translateZ(8px);box-shadow:-2px 3px 0 #9fb2c0,-5px 7px 0 #8499aa;transition:transform .25s,box-shadow .25s,background .25s}
-.plot b{display:block;font-size:1.5em;font-weight:800}.plot.b{background:#bed5e0}.plot.s{background:var(--sand)}
-.plot:hover{transform:translateZ(26px)}
-.plot[aria-pressed=true]{background:var(--gold);transform:translateZ(54px);box-shadow:-3px 4px 0 #c98716,-9px 12px 0 #c98716,-15px 20px 0 #b87710,-30px 44px 30px #0006}
-.note{font-size:18px;opacity:.8}.stage .note{text-align:center;margin-top:4vw}
-section{padding:clamp(70px,9vw,130px) 0}
-.desk{background:var(--gold)}
-.desk .intro{font-size:clamp(23px,2.2vw,32px);max-width:36ch;margin-bottom:40px}
-.file{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:3px solid var(--ink);background:var(--paper)}
-.file>div{padding:clamp(22px,3.4vw,48px)}.owner{background:var(--ink);color:var(--paper)}
-h3{font-size:clamp(32px,3.4vw,46px);margin-bottom:18px}
-#seen{font-size:clamp(52px,6vw,96px);font-weight:800;font-stretch:75%;line-height:.95;margin:6px 0 22px;overflow-wrap:break-word}
-.track{list-style:none;counter-reset:s}.track li{display:flex;gap:14px;align-items:center;min-height:38px;color:#5a6b7c}
-.track li:before{content:"";width:18px;height:18px;border:3px solid #8a9aa9;flex:none;transform:rotate(45deg)}
-.track li.done{color:var(--ink)}.track li.done:before{background:var(--ink);border-color:var(--ink)}
-.track li.now{color:var(--ink);font-weight:800;font-size:1.25em}.track li.now:before{background:var(--gold);border-color:var(--ink)}
-.acts{display:grid;gap:12px}.acts .btn{justify-content:center}
-.screens{background:var(--field)}.screens .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:28px}
-figure img{width:100%;border:3px solid var(--ink);background:#fff}figcaption{margin-top:10px;font-weight:600}
-.made h3{margin:0 0 10px}.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);margin-bottom:72px}
-.cols p{font-size:clamp(23px,2vw,28px)}
-.made dl{border-top:4px solid var(--ink)}.made dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px 30px;padding:24px 0;border-bottom:1px solid #0a1f3340}
-dt{font-size:clamp(36px,4vw,56px);font-weight:800;font-stretch:75%;line-height:1}dd{max-width:52ch;font-size:23px}
-.stand{background:var(--ink);color:var(--paper)}
-.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:20px 0 48px}
-.nums b{display:block;color:var(--gold);font-size:clamp(100px,17vw,250px);line-height:.85;font-stretch:75%}
-.stand p{max-width:48ch;font-size:clamp(22px,2vw,28px)}
-.run .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:48px;align-items:start}
-pre{background:var(--ink);color:var(--paper);font-size:18px;line-height:1.75;padding:30px;white-space:pre-wrap;overflow-wrap:anywhere;border-left:14px solid var(--gold)}
-footer{background:var(--gold);padding:80px 0}footer .btn{margin:0 10px 10px 0}footer p{margin-top:24px}
-@media(max-width:900px){header,.file,.screens .pair,.cols,.made dl div,.run .wrap{grid-template-columns:minmax(0,1fr)}
-.words{padding:64px 20px 0}h1{font-size:27vw}.stage{padding:30px 22px 44px}.plot{font-size:10px}.nums{grid-template-columns:minmax(0,1fr)}.nums b{font-size:150px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
-</style></head><body>
-<header>
-<svg class="contours" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-50 60C200 -90 380 150 640 20S1100 -130 1500 30"/><path d="M-50 144C200 -6 380 234 640 104S1100 -46 1500 114"/><path d="M-50 228C200 78 380 318 640 188S1100 38 1500 198"/><path d="M-50 312C200 162 380 402 640 272S1100 122 1500 282"/><path d="M-50 396C200 246 380 486 640 356S1100 206 1500 366"/><path d="M-50 480C200 330 380 570 640 440S1100 290 1500 450"/><path d="M-50 564C200 414 380 654 640 524S1100 374 1500 534"/><path d="M-50 648C200 498 380 738 640 608S1100 458 1500 618"/><path d="M-50 732C200 582 380 822 640 692S1100 542 1500 702"/><path d="M-50 816C200 666 380 906 640 776S1100 626 1500 786"/><path d="M-50 900C200 750 380 990 640 860S1100 710 1500 870"/><path d="M-50 984C200 834 380 1074 640 944S1100 794 1500 954"/><path d="M-50 1068C200 918 380 1158 640 1028S1100 878 1500 1038"/><path d="M-50 1152C200 1002 380 1242 640 1112S1100 962 1500 1122"/></svg>
-<div class="words"><h1>Acreline</h1><p>A freelance build: customers send in details of land they want to sell or borrow against, and one owner reviews every submission. A person decides; the software never approves anything.</p><a class="btn gold" href="https://github.com/Kavin-JS/Acreline">Source</a> <a class="btn" href="#desk">Play the owner</a></div>
-<div class="stage"><div class="board" role="group" aria-label="Made-up land parcels. Pick one."><div class="road"></div><button class="plot a" style="left:4.8192771084337345%;top:6.153846153846154%;width:30.12048192771084%;height:23.076923076923077%" aria-pressed="false" data-n="118/2" data-a="1.20"><b>118/2</b><span>1.20 ac</span></button><button class="plot you" style="left:4.8192771084337345%;top:30.76923076923077%;width:33.734939759036145%;height:26.153846153846153%" aria-pressed="true" data-n="142/3A" data-a="2.50"><b>142/3A</b><span>2.50 ac</span></button><button class="plot b" style="left:36.14457831325301%;top:6.153846153846154%;width:27.710843373493972%;height:23.076923076923077%" aria-pressed="false" data-n="118/3" data-a="0.85"><b>118/3</b><span>0.85 ac</span></button><button class="plot b" style="left:39.75903614457831%;top:30.76923076923077%;width:36.14457831325301%;height:26.153846153846153%" aria-pressed="false" data-n="142/4" data-a="1.75"><b>142/4</b><span>1.75 ac</span></button><button class="plot s" style="left:65.06024096385542%;top:6.153846153846154%;width:30.12048192771084%;height:18.46153846153846%" aria-pressed="false" data-n="119" data-a="2.10"><b>119</b><span>2.10 ac</span></button><button class="plot a" style="left:77.10843373493975%;top:26.153846153846153%;width:18.072289156626503%;height:30.76923076923077%" aria-pressed="false" data-n="143" data-a="3.00"><b>143</b><span>3.00 ac</span></button><button class="plot a" style="left:4.8192771084337345%;top:72.3076923076923%;width:36.14457831325301%;height:21.53846153846154%" aria-pressed="false" data-n="150/1" data-a="0.60"><b>150/1</b><span>0.60 ac</span></button><button class="plot b" style="left:42.16867469879518%;top:72.3076923076923%;width:31.325301204819276%;height:21.53846153846154%" aria-pressed="false" data-n="150/2" data-a="1.40"><b>150/2</b><span>1.40 ac</span></button><button class="plot s" style="left:74.69879518072288%;top:72.3076923076923%;width:20.481927710843372%;height:21.53846153846154%" aria-pressed="false" data-n="151" data-a="2.20"><b>151</b><span>2.20 ac</span></button></div><p class="note">Made-up parcels. Pick one and its file opens below.</p></div>
-</header>
-<main>
-<section class="desk" id="desk"><div class="wrap"><h2>You are the owner</h2><p class="intro">Every submission waits here until a person moves it. A simulation with made-up data, using the app's status names.</p>
-<div class="file"><div><h3>Plot <span id="plot">142/3A</span>, <span id="acres">2.50</span> acres</h3><p>What the customer sees</p><p id="seen" aria-live="polite">Submitted</p><ol class="track" id="track"><li class="now">Submitted</li><li>Under review</li><li>Qualified</li><li>Contacted</li><li>Negotiation</li><li>Due diligence</li><li>Approved for next stage</li><li>Completed</li></ol></div>
-<div class="owner"><h3>Decision</h3><div class="acts"><button class="btn gold" data-do="next">Move to next stage</button><button class="btn" data-do="more">Ask for more information</button><button class="btn" data-do="no">Decline with a reason</button><button class="btn" data-do="out">Withdraw (customer)</button><button class="btn" data-do="reset">Start again</button></div><p style="margin-top:24px" id="log" aria-live="polite">Nothing happens to this application until you press something.</p></div></div></div></section>
-<section class="screens"><div class="wrap"><h2>The app itself</h2><figure><img src="shots/home.png" width="1280" height="800" loading="lazy" alt="Acreline home page with a 3D map of land plots"><figcaption>Home page</figcaption></figure>
-<div class="pair"><figure><img src="shots/apply.png" width="1280" height="800" loading="lazy" alt="First step of the land form"><figcaption>Customer: the land form</figcaption></figure><figure><img src="shots/dashboard.png" width="1280" height="800" loading="lazy" alt="Customer dashboard with one application that needs more information"><figcaption>Customer: my applications</figcaption></figure><figure><img src="shots/admin.png" width="1280" height="800" loading="lazy" alt="Owner overview with the review queue and pipeline"><figcaption>Owner: overview</figcaption></figure><figure><img src="shots/review.png" width="1280" height="800" loading="lazy" alt="One application with land details and the decision panel"><figcaption>Owner: one application</figcaption></figure></div>
-<p class="note" style="margin-top:24px">The people and plots shown here are made up.</p></div></section>
-<section class="made"><div class="wrap"><h2>What it does</h2><div class="cols"><div><h3>Customers</h3><p>Register and verify email, fill a 5-step form with drafts saved on the device, upload files, follow status, withdraw.</p></div><div><h3>Owner</h3><p>Search and filter, flags for disputes and mortgages, move forward or decline with a reason, notes, contact log, reminders, CSV export.</p></div><div><h3>Frontend</h3><p>React 18, TypeScript, Vite, Tailwind CSS, Three.js.</p></div><div><h3>Backend</h3><p>Python, FastAPI, SQLAlchemy 2, Alembic. PostgreSQL in production, SQLite on a laptop.</p></div></div>
-<dl><div><dt>Sign-in</dt><dd>Argon2 password hashes, HTTP-only cookies with CSRF tokens. Staff sign in separately with an authenticator code.</dd></div><div><dt>Lockout</dt><dd>5 failures from one network lock that network out for 30 minutes; 30 across all networks lock the account and alert the owner.</dd></div><div><dt>Uploads</dt><dd>JPG, PNG, WebP or PDF up to 10 MB, checked by their first bytes, not just the name.</dd></div><div><dt>Email</dt><dd>Queued in an outbox and sent by a background worker, each email claimed first so two workers cannot send it twice.</dd></div><div><dt>Safe start</dt><dd>The production server refuses to start with example secrets, a local database or missing email and storage settings.</dd></div></dl></div></section>
-<section class="stand"><div class="wrap"><h2>Where it stands</h2><div class="nums"><div><b>37</b>API endpoints</div><div><b>16</b>backend tests, run in CI</div><div><b>5</b>step application form</div></div><p>The first version is complete and tested on my machine. It is not deployed. The live email and file storage connections have not been tried. The frontend has no automated tests, and there has been no professional security review. There is no public demo.</p></div></section>
-<section class="run"><div class="wrap"><div><h2>Run it</h2><p>Python 3.11+ and Node 18+. Locally it uses SQLite, prints emails in the terminal and stores uploads in a folder.</p></div><pre>cd backend
-python -m venv .venv &amp;&amp; source .venv/bin/activate
-pip install -r requirements.txt
-python -m app.scripts.create_admin
-uvicorn app.main:app --reload --port 8000
-
-# second terminal
-cd frontend
-cp .env.example .env
-npm install &amp;&amp; npm run dev</pre></div></section>
-</main>
-<footer><div class="wrap"><h2>Source</h2><a class="btn" href="https://github.com/Kavin-JS/Acreline">Code on GitHub</a><a class="btn" href="https://kavinjs.me">kavinjs.me</a><p>Built by Kavin J S</p></div></footer>
-<script>
-const $=s=>document.querySelector(s),stages=[...$('#track').children].map(l=>l.textContent);
-let i=0,state='';
-function show(msg){
- $('#seen').textContent=state||stages[i];$('#log').textContent=msg;
- [...$('#track').children].forEach((l,k)=>l.className=k<i?'done':k==i&&!state?'now':'');
- const over=state=='Not proceeding'||state=='Withdrawn'||i==stages.length-1;
- for(const b of document.querySelectorAll('[data-do]'))b.disabled=b.dataset.do!='reset'&&(over||b.dataset.do=='out'&&!(i<4||state=='More information required'))}
-document.querySelectorAll('[data-do]').forEach(b=>b.onclick=()=>{const d=b.dataset.do;
- if(d=='next'){state='';i++;show('You moved it to: '+stages[i]+'.')}
- else if(d=='more'){state='More information required';show('The customer is asked for more, and sees your message.')}
- else if(d=='no'){state='Not proceeding';show('Declined. In the app you give a reason.')}
- else if(d=='out'){state='Withdrawn';show('The customer withdrew the application.')}
- else{i=0;state='';show('Nothing happens to this application until you press something.')}});
-document.querySelectorAll('.plot').forEach(p=>p.onclick=()=>{document.querySelectorAll('.plot').forEach(q=>q.setAttribute('aria-pressed',q==p));$('#plot').textContent=p.dataset.n;$('#acres').textContent=p.dataset.a;i=0;state='';show('A fresh file for this plot.')});
-</script>
-</body></html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- connect-src none: the demo cannot send anything -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'none'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0A1F33" />
+    <title>Acreline: sell your land or borrow against it</title>
+    <meta name="description" content="Demo with sample data. Tell us about your land. We buy land and arrange loans against land anywhere in India. Free to register and apply." />
+    <meta property="og:title" content="Acreline: sell your land or borrow against it" />
+    <meta property="og:description" content="Describe your plot in a few minutes. Every inquiry is read by a person." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%230A1F33%22%2F%3E%3Cpath%20d%3D%22M0%2021%20L32%2011%22%20stroke%3D%22%23F6F8FB%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M16%200%20L14%2032%22%20stroke%3D%22%23F6F8FB%22%20stroke-width%3D%222%22%2F%3E%3Cpolygon%20points%3D%220%2C21%2015%2C16%2014%2C32%200%2C32%22%20fill%3D%22%23F2A93B%22%2F%3E%3C%2Fsvg%3E" />
+    <script type="module" crossorigin src="/Acreline/assets/index-BCUGtZwB.js"></script>
+    <link rel="stylesheet" crossorigin href="/Acreline/assets/index-scRbBp7x.css">
+  </head>
+  <body><div id="root"></div></body>
+</html>
